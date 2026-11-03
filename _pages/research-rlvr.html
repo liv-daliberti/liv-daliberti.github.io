@@ -25,18 +25,18 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
 ---
 
 <p>
-  A language model solves a problem correctly. You ask again, and it gives essentially the same solution. There may be several valid ways to solve
-  the problem, but repeated attempts keep returning one. How much does an accuracy score tell us about the alternatives a model can produce?
+  A language model solves a problem correctly. You ask again, and it gives essentially the same solution. There may be several valid ways to solve the
+  problem, but repeated attempts keep returning one. How much does an accuracy score tell us about the alternatives a model can produce?
 </p>
 <p>
-  Alternatives can be useful: a student may need a different explanation, or a programmer may want to compare implementations. In this work, we
-  study how reinforcement learning changes the diversity of correct solutions and whether training can help models retain more of them.
+  Alternatives can be useful: a student may need a different explanation, or a programmer may want to compare implementations. In this work, we study
+  how reinforcement learning changes the diversity of correct solutions and whether training can help models retain more of them.
 </p>
 <h2 id="puzzle">One puzzle, six correct answers</h2>
 <p>
   Consider a triangle with three numbered corners: node 1 at the top, node 2 at the bottom left, and node 3 at the bottom right. Color the corners
-  with <strong>blue, orange, and teal</strong> so that connected corners have different colors. Every pair is connected. How many valid
-  colorings are there?
+  with <strong>blue, orange, and teal</strong> so that connected corners have different colors. Every pair is connected. How many valid colorings are
+  there?
 </p>
 <p>
   <strong>Solution.</strong> There are three choices for node 1, two remaining choices for node 2, and one for node 3:
@@ -67,7 +67,8 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
 
 <h2 id="accuracy">Correctness does not tell the whole story</h2>
 <p>
-  We call a distinct valid answer or approach a <strong>solution mode</strong>, with the definition depending on the task. <strong>Mode collapse</strong>
+  We call a distinct valid answer or approach a <strong>solution mode</strong>, with the definition depending on the task.
+  <strong>Mode collapse</strong>
   occurs when a model’s correct outputs become concentrated on fewer modes during training. The illustration below compares two models with 90%
   accuracy. One spreads its correct answers evenly across A–F; the other mostly repeats A.
 </p>
@@ -80,7 +81,9 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
     width="680"
   />
   <figcaption>
-    <em>Explainer figure 2. Two toy distributions with the same accuracy and different solution diversity. Letters identify the six coloring modes.</em>
+    <em
+      >Explainer figure 2. Two toy distributions with the same accuracy and different solution diversity. Letters identify the six coloring modes.</em
+    >
   </figcaption>
 </figure>
 
@@ -123,8 +126,8 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
 </p>
 <p>
   One possible training dynamic follows from this: a solution the model already favors appears more often in its samples and gets more opportunities
-  for reinforcement. An early preference can grow while other correct solutions become rare. Equal rewards do not require this outcome, but they
-  do not prevent it either.
+  for reinforcement. An early preference can grow while other correct solutions become rare. Equal rewards do not require this outcome, but they do
+  not prevent it either.
 </p>
 <figure>
   <img
@@ -139,14 +142,14 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
 
 {% include research_figure.liquid image="/assets/research/rlvr/paper-01-training.png" width="1588" height="512" title="Training can improve accuracy
 while losing alternatives" alt="Mode counts across training checkpoints: Dr.GRPO increasingly favors one correct coloring, while Re:Max retains
-several correct coloring modes." caption="Grey marks invalid responses; other colors mark distinct valid modes. Dr.GRPO
-concentrates on one mode as accuracy improves. Re:Max retains more alternatives in this graph-coloring example. The number above each bar
-counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F1" number="1" %}
+several correct coloring modes." caption="Grey marks invalid responses; other colors mark distinct valid modes. Dr.GRPO concentrates on one mode as
+accuracy improves. Re:Max retains more alternatives in this graph-coloring example. The number above each bar counts distinct correct modes."
+source="https://arxiv.org/html/2610.11064v2#S0.F1" number="1" %}
 
 <h2 id="sampling">More attempts help, but preferences persist</h2>
 <p>
-  More attempts can uncover alternatives, but they still draw from the model’s answer distribution. If a solution has a one-in-a-thousand chance
-  on each independent attempt, 100 attempts give only about a 9.5% chance of seeing it.
+  More attempts can uncover alternatives, but they still draw from the model’s answer distribution. If a solution has a one-in-a-thousand chance on
+  each independent attempt, 100 attempts give only about a 9.5% chance of seeing it.
 </p>
 <figure>
   <img
@@ -186,8 +189,8 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
     >With eight attempts: about 1.21 distinct correct modes under concentration, versus 4.37 under even sampling.</output
   >
   <small
-    >Calculated from toy distributions using expected distinct modes = Σ[1 − (1 − 0.9q)<sup>n</sup>], where q is
-    a mode’s probability given a correct answer. Bar percentages are conditional on correctness.</small
+    >Calculated from toy distributions using expected distinct modes = Σ[1 − (1 − 0.9q)<sup>n</sup>], where q is a mode’s probability given a correct
+    answer. Bar percentages are conditional on correctness.</small
   >
   <noscript><p>The static example and figures remain available without JavaScript.</p></noscript>
 </section>
@@ -207,8 +210,8 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
   {% include research_figure.liquid image="/assets/research/rlvr/paper-02-modebench.png" width="1592" height="380" title="Five domains with verifiable
   alternatives" alt="ModeBench examples: different valid graph colorings, Countdown computation trees, executable Python, algebraic action sequences,
   and feasible pantry plans." caption="Each domain shows two valid modes. Mode identity can refer to a different answer or a different computational
-  route, depending on the task. Each validator checks correctness and assigns a mode identity."
-  source="https://arxiv.org/html/2610.11064v2#S2.F2" number="2" %}
+  route, depending on the task. Each validator checks correctness and assigns a mode identity." source="https://arxiv.org/html/2610.11064v2#S2.F2"
+  number="2" %}
 
   <p>
     The paper reports success and diversity separately. <strong>pass@K</strong> asks whether K attempts include a correct answer.
@@ -227,21 +230,20 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
   </p>
   {% include research_figure.liquid image="/assets/research/rlvr/paper-07-replay.png" width="1592" height="456" title="Remember a discovery while
   searching for the next one" alt="Reward-only updates discard mode identity; Re:Max combines fresh MaxRL search with uniform replay to retain modes A
-  and B while adding C." caption="The top path shows how a mode can disappear from a training batch. Below, Re:Max replays one
-  verified example per discovered mode alongside fresh MaxRL updates."
-  source="https://arxiv.org/html/2610.11064v2#S3.F7" number="7" %}
+  and B while adding C." caption="The top path shows how a mode can disappear from a training batch. Below, Re:Max replays one verified example per
+  discovered mode alongside fresh MaxRL updates." source="https://arxiv.org/html/2610.11064v2#S3.F7" number="7" %}
 
   <p>
-    Across the tested model scales, objectives, and task difficulties, replay improved both success and solution diversity. It can only preserve
-    modes the model discovers; it has no access to a complete catalogue of solutions. The
+    Across the tested model scales, objectives, and task difficulties, replay improved both success and solution diversity. It can only preserve modes
+    the model discovers; it has no access to a complete catalogue of solutions. The
     <a href="https://github.com/liv-daliberti/remax">Re:Max repository</a> includes training recipes and instructions for reproducing the results.
   </p>
 </section>
 <section id="limitations">
   <h2>What remains open?</h2>
   <p>
-    Our training experiments show that RLVR can reduce solution diversity and that replay can help retain alternatives on ModeBench. The frontier-model
-    comparison measures their outputs; it cannot establish how those models’ training produced the observed concentration.
+    Our training experiments show that RLVR can reduce solution diversity and that replay can help retain alternatives on ModeBench. The
+    frontier-model comparison measures their outputs; it cannot establish how those models’ training produced the observed concentration.
   </p>
   <p>
     ModeBench relies on explicit rules for deciding when solutions differ. For graph coloring, for example, numbered nodes make color swaps distinct
