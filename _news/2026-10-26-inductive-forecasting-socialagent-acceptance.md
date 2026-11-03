@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Workshop paper accepted (poster) at <a href="https://social-llm-workshop.github.io/">SocialAgent at NeurIPS 2026</a>: <em>Can Language Models Forecast Inductively?</em>.
+<em>Can Language Models Forecast Inductively?</em> was accepted as a poster at <a href="https://social-llm-workshop.github.io/">SocialAgent at NeurIPS 2026</a>.

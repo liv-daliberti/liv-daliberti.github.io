@@ -11,7 +11,7 @@
     "version": "2610.11064v2",
     "paper_url": "https://arxiv.org/abs/2610.11064",
     "paper_versions": ["https://arxiv.org/abs/2610.11064", "https://doi.org/10.48550/arXiv.2610.11064"],
-    "takeaway": "Correctness and solution diversity are different properties. On ModeBench, RLVR can concentrate a model onto fewer correct solution modes even as accuracy holds or improves. Re:Max keeps one verified example per discovered mode and rehearses those modes uniformly, improving success and diversity in the tested settings.",
+    "takeaway": "On ModeBench, RLVR can make a model more accurate while reducing the diversity of its correct solutions. Re:Max stores one verified example of each discovered solution mode and replays those modes uniformly. In our experiments, this improved both success and solution diversity.",
     "resources": [
       {
         "label": "Read the paper",
@@ -22,11 +22,11 @@
         "url": "https://github.com/liv-daliberti/modeBench"
       },
       {
-        "label": "Re:Max code and documentation",
+        "label": "Re:Max code",
         "url": "https://github.com/liv-daliberti/remax"
       },
       {
-        "label": "Original companion",
+        "label": "Original explainer",
         "url": "https://can-your-ai-find-another-way.onrender.com/"
       },
       {
@@ -55,7 +55,7 @@
   },
   "illusion-of-insight": {
     "title": "The Illusion of Insight in Reasoning Models",
-    "question": "Do reasoning models really have “aha” moments—and do those moments help?",
+    "question": "Do reasoning models have “aha” moments, and do those moments help?",
     "authors": ["Liv G. d’Aliberti", "Manoel Horta Ribeiro"],
     "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
     "status": "Published in ACL Findings 2026",
@@ -70,14 +70,14 @@
       "https://aclanthology.org/2026.findings-acl.47/",
       "https://doi.org/10.18653/v1/2026.findings-acl.47"
     ],
-    "takeaway": "A mid-trace change of approach is not, by itself, evidence of useful self-correction. Across more than a million reasoning traces, spontaneous shifts were rare and seldom improved accuracy. In separate intervention experiments, triggering reconsideration when token entropy was high improved accuracy in the evaluated settings.",
+    "takeaway": "Across more than a million reasoning traces, spontaneous changes of approach were rare and seldom improved accuracy. In separate experiments, prompting reconsideration when token entropy was high improved accuracy. These results distinguish what models do on their own from what a well-timed intervention can help them do.",
     "resources": [
       {
         "label": "Read the paper",
         "url": "https://aclanthology.org/2026.findings-acl.47/"
       },
       {
-        "label": "Readable full text",
+        "label": "Full text (HTML)",
         "url": "https://arxiv.org/html/2601.00514v2"
       },
       {
@@ -109,7 +109,7 @@
   },
   "behavior-consistent-rl": {
     "title": "Behavior-Consistent Deep Reinforcement Learning",
-    "question": "Can independently trained reinforcement learning agents learn to behave similarly?",
+    "question": "Can independently trained reinforcement learning agents behave similarly?",
     "authors": ["Marcel Hussing", "Liv G. d’Aliberti", "Claas Voelcker", "Benjamin Eysenbach", "Eric Eaton"],
     "venue": "Workshop on Automated Reinforcement Learning at RLC 2026",
     "status": "Accepted to AutoRL 2026",
@@ -119,7 +119,7 @@
     "version": "2605.21214v3",
     "paper_url": "https://arxiv.org/abs/2605.21214",
     "paper_versions": ["https://arxiv.org/abs/2605.21214", "https://doi.org/10.48550/arXiv.2605.21214"],
-    "takeaway": "Similar returns do not imply similar behavior. Q-value Expectile Disagreement (QED) adapts the entropy temperature using critic disagreement to encourage consistency across training runs. On 18 continuous-control tasks, suitable settings reduced cross-run policy divergence by about two orders of magnitude while retaining comparable returns; stronger constraints introduce performance and sample-efficiency tradeoffs.",
+    "takeaway": "Agents can earn similar rewards while behaving differently. Q-value Expectile Disagreement (QED) uses disagreement between two critics to adjust the entropy temperature. Across 18 continuous-control tasks, suitable settings reduced divergence between independently trained policies by about 100× with comparable returns. Stronger constraints can cost performance and slow learning.",
     "resources": [
       {
         "label": "Read the paper",

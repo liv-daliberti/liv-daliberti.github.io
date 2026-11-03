@@ -2,7 +2,7 @@
 layout: default
 permalink: /blog/
 title: blog
-description: Personal essays and research updates from Liv G. d'Aliberti on Ph.D. life, AI research, reinforcement learning, and learning in public.
+description: My notes on research, teaching, and life as a Ph.D. student.
 nav: true
 nav_order: 1
 pagination:

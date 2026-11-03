@@ -2,12 +2,12 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: Teaching record for Liv G. d'Aliberti, including computer science, deep learning, and software engineering courses.
+description: Courses I teach at Johns Hopkins Engineering for Professionals and my teaching assistantships at Princeton and Georgetown.
 nav: true
 nav_order: 3
 ---
 
-I teach as a Lecturer in Computer Science at [Johns Hopkins Engineering for Professionals](https://ep.jhu.edu/faculty/liv-daliberti/) and have also served as a teaching assistant at Princeton and Georgetown.
+I'm a Lecturer in Computer Science at [Johns Hopkins Engineering for Professionals](https://ep.jhu.edu/faculty/liv-daliberti/), where I teach Python and deep learning. I've also served as a teaching assistant at Princeton and Georgetown.
 
 <div class="teaching-list">
   <div class="card mb-3 p-3">

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Paper accepted to Findings of ACL: <a href="https://arxiv.org/abs/2601.00514">The Illusion of Insight in Reasoning Models</a>.
+<a href="https://arxiv.org/abs/2601.00514">The Illusion of Insight in Reasoning Models</a> was accepted to Findings of ACL 2026.

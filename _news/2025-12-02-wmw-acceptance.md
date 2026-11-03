@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Workshop paper accepted (poster) at <a href="https://world-model-mila.github.io/">WMW 2026</a> (Feb 4-6, 2026, Mila).
+Our paper was accepted as a poster at <a href="https://world-model-mila.github.io/">WMW 2026</a>, February 4–6 at Mila.

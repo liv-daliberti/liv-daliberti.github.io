@@ -3,7 +3,7 @@ layout: research
 research_id: illusion-of-insight
 permalink: /research/illusion-of-insight/
 title: The Illusion of Insight in Reasoning Models
-description: Do reasoning models have aha moments? Evidence from over a million traces, the difference between spontaneous and triggered shifts, and the role of uncertainty.
+description: We study over a million reasoning traces to ask whether models’ “aha” moments improve accuracy, and when prompting reconsideration helps.
 og_image: /assets/img/publication_preview/illusion-insight.png
 sections:
   - id: question
@@ -18,25 +18,23 @@ sections:
     label: Using the findings
   - id: limitations
     label: Limitations
-last_modified_at: "2026-10-29T07:49:30-04:00"
+last_modified_at: "2026-11-03T00:00:00-05:00"
 explanation_published_at: "2026-10-28T15:51:44-04:00"
 ---
 
-<h2 id="question">A change of approach is not the same as a breakthrough</h2>
+<h2 id="question">Does changing approach help a model get the answer right?</h2>
 
-A reasoning trace can look like a story of discovery: an initial approach, a phrase such as “wait, let me reconsider,” and a different answer. The important empirical question is whether the change actually makes the model more likely to solve the problem.
+A model starts solving a problem, says “wait, let me reconsider,” and tries another approach. If it then gives the right answer, it is tempting to call this an “aha” moment. But does changing approach actually improve its chances of solving the problem?
 
-In _The Illusion of Insight in Reasoning Models_, we investigate that question across training checkpoints, tasks, decoding temperatures, and model families. We distinguish an observable **reasoning shift** from a stronger operational claim about an **“aha” event**.
-
-A verbal cue or an ultimately correct answer does not establish that the intervening shift caused an improvement.
+In _The Illusion of Insight in Reasoning Models_, we study this question throughout reinforcement learning. We track changes in reasoning across training checkpoints and test whether they are associated with better answers.
 
 {% include research_figure.liquid
   image="/assets/research/insight/paper-01-aha.png"
   width="896"
   height="648"
-  title="What an “aha” story looks like"
+  title="The idea of an “aha” moment"
   alt="Schematic: two earlier checkpoints answer an age-ordering problem incorrectly; a later checkpoint says Wait and answers Alice correctly."
-  caption="The paper illustrates the familiar story: earlier failures, a “wait” cue, then success. This is a schematic of the claim being tested, not evidence that the cue caused the improvement."
+  caption="Earlier checkpoints fail; a later checkpoint changes approach and succeeds. This schematic illustrates the claim we test. A successful example alone cannot tell us whether reconsideration helped."
   source="https://arxiv.org/html/2601.00514v2#S1.F1"
   number="1"
   compact=true
@@ -45,7 +43,7 @@ A verbal cue or an ultimately correct answer does not establish that the interve
 <div class="research-metrics">
   <div class="research-metric"><strong>1M+</strong><span>reasoning traces in the analysis</span></div>
   <div class="research-metric"><strong>3 domains</strong><span>mathematics, cryptic crosswords, and Rush Hour puzzles</span></div>
-  <div class="research-metric"><strong>Across training</strong><span>checkpoint evaluations, rather than only a final model</span></div>
+  <div class="research-metric"><strong>Across training</strong><span>evaluations at intermediate checkpoints</span></div>
 </div>
 
 {% include research_figure.liquid
@@ -54,67 +52,65 @@ A verbal cue or an ultimately correct answer does not establish that the interve
   height="628"
   title="Three tasks, three kinds of reasoning"
   alt="Example cryptic crossword, a polynomial solved by factoring, and a Rush Hour sliding-block puzzle."
-  caption="Read left to right: reinterpret a cryptic clue, revise a mathematical approach, or change a spatial plan. These examples show what a meaningful change of approach can involve in each domain."
+  caption="A shift can involve reinterpreting a crossword clue, changing a mathematical approach, or revising a plan in a sliding-block puzzle. We study these three domains to compare different kinds of reasoning."
   source="https://arxiv.org/html/2601.00514v2#S3.F3"
   number="3"
 %}
 
-These quantities describe the study’s coverage. They are not independent evidence that a shift helps: that requires measuring correctness and testing interventions. The [data and methods sections](https://arxiv.org/html/2601.00514v2#S4) explain the task construction, model coverage, and annotation process.
+We analyze more than a million traces from Qwen2.5 and Llama models, varying the task, training checkpoint, and decoding temperature. The [data and methods sections](https://arxiv.org/html/2601.00514v2#S4) describe the evaluation.
 
 <h2 id="definition">What would count as an “aha” moment?</h2>
 
-The paper’s operational definition asks for more than a mid-trace expression of doubt. It connects a shift to a previously unsolved problem, prior stability, and an improvement in empirical correctness across the relevant checkpoint evaluations.
+We call a change of approach within a response a **reasoning shift**. For an **“aha” event**, we require three things:
 
-This is a measurable definition for the study; it is not a test for subjective experience.
+1. Earlier checkpoints consistently failed on the problem.
+2. Earlier checkpoints rarely produced traces with shifts on that problem.
+3. At the new checkpoint, traces with a shift have higher accuracy than traces overall.
+
+We estimate these quantities from repeated responses to the same problem. The definition lets us test whether a new behavior is useful, rather than infer insight from a single convincing example.
 
 <div class="research-flow" aria-label="Three distinct questions in the study">
-  <div><strong>Detect a shift</strong>Did the trace materially change its approach, rather than merely include a familiar phrase?</div>
-  <div><strong>Measure performance</strong>How does the shift relate to the model’s probability of solving the problem?</div>
-  <div><strong>Test an intervention</strong>Does deliberately triggering reconsideration help under a specified uncertainty condition?</div>
+  <div><strong>Detect a shift</strong>Does the model change how it approaches the problem?</div>
+  <div><strong>Measure accuracy</strong>Are responses with a shift more likely to be correct?</div>
+  <div><strong>Trigger reconsideration</strong>Can an external prompt help when the model is uncertain?</div>
 </div>
 
-The annotation pipeline combines candidate detection with checks for a material revision, and the paper reports validation and sensitivity analyses.
-
-A phrase such as “let’s check” can introduce a real revision, a repeated calculation, or an unhelpful continuation. Counting the phrase alone would conflate these cases. See the [formal definition](https://arxiv.org/html/2601.00514v2#S3) and [annotation details](https://arxiv.org/html/2601.00514v2#A2).
+A phrase such as “let’s check” might introduce a new approach or simply repeat a calculation. Our annotation pipeline checks for a change in strategy, with validation against human annotations. See the [formal definition](https://arxiv.org/html/2601.00514v2#S3) and [annotation details](https://arxiv.org/html/2601.00514v2#A2).
 
 <h2 id="results">What did the study find?</h2>
 
-**Spontaneous shifts were uncommon and generally did not improve accuracy.** Their occurrence did not develop into a reliably beneficial self-correction mechanism as reinforcement learning progressed. The relationship between shifts and correctness also depended on decoding temperature and uncertainty, so a single vivid trace is a poor substitute for systematic evaluation.
+**Spontaneous shifts were rare and seldom improved accuracy.** They did not become more frequent with training, and their effect varied with decoding temperature and uncertainty. We found little support for the idea that these shifts develop into a reliable mechanism for self-correction.
 
-**A separate, deliberately triggered intervention could help.** When the model’s token-level entropy was high, prompting reconsideration improved accuracy in the evaluated settings.
-
-This supports investigating uncertainty-aware interventions. It does not make naturally occurring shifts equivalent to useful self-correction.
+**Prompting reconsideration helped, especially under high uncertainty.** In paired experiments, we compared a baseline response with a second pass prompted to reconsider. The second pass improved accuracy by 8.41 percentage points on MATH-500, with smaller gains in the other domains. Gains were larger on high-entropy instances.
 
 {% include research_figure.liquid
   image="/assets/research/insight/paper-04-prevalence.png"
   width="896"
   height="560"
-  title="Formal “aha” events remain rare"
+  title="Few events meet the “aha” criteria"
   alt="Heatmap of formal aha-event prevalence for Qwen2.5-1.5B at temperature 0.7: values range from 0.57 percent to 2.99 percent as thresholds vary."
-  caption="Each cell changes the thresholds for prior failures and prior stability. For this model and temperature, qualifying events remain below 3% even under the most permissive thresholds shown. This prevalence result is separate from the triggered-intervention analysis."
+  caption="Each cell uses different thresholds for prior failure and prior stability. For Qwen2.5-1.5B at temperature 0.7, fewer than 3% of problem–checkpoint pairs qualify under any of the settings shown."
   source="https://arxiv.org/html/2601.00514v2#S6.F4"
   number="4"
   compact=true
 %}
 
-The main [results section](https://arxiv.org/html/2601.00514v2#S6) separates these analyses. The reported interventions should be read together with their task, model, temperature, and triggering conditions.
+The [results section](https://arxiv.org/html/2601.00514v2#S6) reports spontaneous shifts and externally triggered reconsideration separately.
 
-<h2 id="uncertainty">Why does entropy enter the picture?</h2>
+<h2 id="uncertainty">When should a model reconsider?</h2>
 
-Token entropy summarizes how spread out a model’s next-token probabilities are. It gives an observable signal for uncertainty in the generation process. A model with a concentrated next-token distribution and one with a diffuse distribution may respond differently to an instruction to reconsider.
+Token entropy measures how spread out a model’s next-token probabilities are. At higher entropy, probability is less concentrated on a few continuations. We use this signal to decide when to prompt reconsideration.
 
-In this work, entropy is a signal used to study and select interventions.
-
-It is not a universal confidence score, a proof that a model is wrong, or a direct measurement of human-like doubt. The [uncertainty and intervention protocol](https://arxiv.org/html/2601.00514v2#S5.SS3) specifies how the paper uses it.
+The timing matters. Spontaneous shifts did not become reliably helpful under high uncertainty, but externally triggered shifts did. Entropy helps us select an intervention; it does not tell us directly whether an answer is wrong. The [intervention protocol](https://arxiv.org/html/2601.00514v2#S5.SS3) gives the details.
 
 <h2 id="use">How can researchers use this result?</h2>
 
-When evaluating a reasoning method, separate the language of self-correction from its measured benefit. Record the final answer, actual revisions, generation conditions, and the rule that triggers any external intervention. Compare against an appropriate baseline instead of selecting only compelling examples.
+To evaluate self-correction, we need to measure whether a revision improves accuracy across repeated attempts. Examples of a model saying “wait” and then succeeding are a starting point, but they do not establish how often the behavior helps.
 
-This paper is useful for designing evaluations of reasoning traces, testing uncertainty-aware inference, and interpreting claims about emergent “aha” behavior during reinforcement learning. The [code repository](https://github.com/liv-daliberti/Illusion-of-Reasoning) contains the training, inference, and analysis implementation; the publication record below provides the current citation.
+Our results suggest testing when to intervene during inference, using uncertainty to guide that choice. The [code repository](https://github.com/liv-daliberti/Illusion-of-Reasoning) includes the training, inference, and analysis code.
 
 <h2 id="limitations">Scope and limitations</h2>
 
-The evidence concerns the evaluated models and three domains, the study’s operational definitions, and its annotation and uncertainty protocols. Reasoning traces are observable outputs; they do not provide direct access to every internal computation. Rare events and alternative definitions can also affect what an analysis detects.
+We study two model families and three reasoning domains. The results depend on how we detect shifts, define “aha” events, and measure uncertainty. Written traces also give us only a partial view of a model’s computation.
 
-The findings challenge a particular interpretation of mid-trace shifts. They do not establish that all self-correction methods fail or that reasoning models cannot improve their answers. Read the paper’s [limitations](https://arxiv.org/html/2601.00514v2#S8) before transferring a result to another model or task.
+The study tests a specific claim about spontaneous changes of approach during reinforcement learning. Other forms of self-correction, including methods with external feedback, require their own evaluation. See the paper’s [limitations](https://arxiv.org/html/2601.00514v2#S8).

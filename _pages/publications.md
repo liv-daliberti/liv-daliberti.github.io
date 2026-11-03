@@ -2,15 +2,15 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Publications by Liv G. d'Aliberti on reinforcement learning, AI reasoning, interpretable decision-making, privacy-preserving computation, and applied machine learning.
+description: My publications on reinforcement learning, AI reasoning, interpretability, privacy, and applied machine learning.
 nav: true
 nav_order: 2
-last_modified_at: "2026-10-28T17:04:54-04:00"
+last_modified_at: "2026-11-03T00:00:00-05:00"
 ---
 
 <!-- _pages/publications.md -->
 
-For illustrated explanations of selected papers, including their findings, figures, and methods, visit [Research explained]({{ '/research/' | relative_url }}).
+I explain the questions, methods, and findings of selected papers in [research explained]({{ '/research/' | relative_url }}).
 
 <!-- Bibsearch Feature -->
 

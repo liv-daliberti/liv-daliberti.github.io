@@ -6,7 +6,7 @@
     - name: Role
       value: Computer Science Ph.D. Student, Princeton University
     - name: Research Areas
-      value: Reinforcement learning, machine behavior, reliable AI reasoning, interpretable decision-making systems
+      value: Reinforcement learning, machine behavior, reliability, interpretability, empirical evaluation
     - name: Links
       links:
         - name: Google Scholar
@@ -54,8 +54,8 @@
         - linkname: CITP
           link: https://citp.princeton.edu/people/liv-daliberti
       description:
-        - Researching reliable, interpretable, and empirically grounded AI reasoning and decision-making.
-        - Current work focuses on learned-agent behavior, reinforcement learning stability, and behavioral consistency.
+        - Studying how AI agents learn behavior during training, with a focus on reliability, interpretability, and empirical evaluation.
+        - Measuring solution diversity, reasoning shifts, and behavioral consistency in reinforcement learning.
     - title: Senior AI/ML Researcher
       institution: Leidos Inc.
       year: 2019-2024
@@ -63,9 +63,9 @@
         - linkname: Leidos AI
           link: https://www.leidos.com/ai
       description:
-        - Led and contributed to AI/ML research programs across reinforcement learning, autonomy, privacy-enhancing technologies, and explainable decision-making.
+        - Conducted and led research on reinforcement learning, autonomy, privacy-enhancing technologies, and explainable decision-making.
         - Helped transition internal research into customer-funded projects.
-        - Supported intern program development and research team growth.
+        - Helped develop the department’s intern program.
     - title: Data Analyst
       institution: Model B
       year: 2018-2019
@@ -190,7 +190,7 @@
   contents:
     - year: 2024
       title: Leidos CTO Office Purple Dollar Award
-      maindescription: Recognized for successful transition of internal research to customer-funded projects.
+      maindescription: Recognized for transitioning internal research into customer-funded projects.
     - year: 2021
       title: Leadership, Excellence in Integrity - Rising Star
       institution: Leidos Annual Achievement Award
@@ -210,11 +210,11 @@
     - title: Reliable Learned Agents
       items:
         - Measuring and improving behavioral consistency across reinforcement learning runs.
-        - Understanding when learned systems change behavior in ways that matter.
+        - Understanding how learned agents change behavior during training.
     - title: AI Reasoning and Decision-Making
       items:
         - Empirical evaluation of reasoning models.
-        - Interpretable, auditable, and reliable decision-making systems.
+        - Reliability and interpretability of learned decision-making systems.
     - title: Privacy and Applied ML
       items:
         - Privacy-enhancing technologies.

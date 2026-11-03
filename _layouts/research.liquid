@@ -5,11 +5,11 @@ layout: default
 <article class="research-paper">
   <header class="research-header">
     <nav class="research-back" aria-label="Research navigation">
-      <a href="{{ '/research/' | relative_url }}">← Research explained</a>
+      <a href="{{ '/research/' | relative_url }}">← research explained</a>
       <span aria-hidden="true"> · </span>
       <a href="{{ '/publications/' | relative_url }}">All publications</a>
     </nav>
-    <p class="research-kicker">Research explained · {{ paper.year }}</p>
+    <p class="research-kicker">research explained · {{ paper.year }}</p>
     <h1>{{ paper.title }}</h1>
     <p class="research-deck">{{ paper.question }}</p>
     <p class="research-authors">{{ paper.authors | join: ' · ' }}</p>
@@ -20,7 +20,7 @@ layout: default
       {% endfor %}
     </nav>
     <div class="research-takeaway">
-      <h2>The finding</h2>
+      <h2>What we found</h2>
       <p>{{ paper.takeaway }}</p>
     </div>
   </header>
@@ -43,7 +43,7 @@ layout: default
   </section>
   <section class="research-citation" id="citation" aria-labelledby="citation-title">
     <h2 id="citation-title">Cite this work</h2>
-    <p>Please cite the research paper. This page is an accompanying explanation.</p>
+    <p>BibTeX for the paper:</p>
     <details>
       <summary>Show BibTeX citation</summary>
       <pre><code>{{ paper.bibtex | escape }}</code></pre>
@@ -62,7 +62,6 @@ layout: default
     </ul>
   </aside>
   <p class="research-updated">
-    Explanation updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time>.
-    Publication details and experimental scope are stated above.
+    Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time>.
   </p>
 </article>

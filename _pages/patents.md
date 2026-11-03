@@ -2,7 +2,7 @@
 layout: page
 title: patents
 permalink: /patents/
-description: Patent applications and applied research inventions by Liv G. d'Aliberti.
+description: Patent applications from my work on federated learning and graph transformer networks.
 nav: true
 nav_order: 4
 ---

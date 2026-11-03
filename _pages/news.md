@@ -2,7 +2,7 @@
 layout: page
 title: news
 permalink: /news/
-description: Research updates, talks, papers, patents, and milestones from Liv G. d'Aliberti.
+description: Updates on my research, papers, talks, and Ph.D.
 ---
 
 {% include news.liquid %}

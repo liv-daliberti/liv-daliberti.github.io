@@ -3,7 +3,7 @@ layout: research
 research_id: rlvr-mode-collapse
 permalink: /research/rlvr-mode-collapse/
 title: Measuring and Mitigating Solution Mode Collapse in RLVR
-description: Why RLVR can reduce correct solution diversity, how ModeBench measures it, and how Re:Max preserves discovered modes. An illustrated research explainer.
+description: We use ModeBench to measure how RLVR changes the diversity of correct solutions, and test whether replay helps models retain alternatives.
 og_image: /assets/research/rlvr/03-measured-concentration.png
 sections:
   - id: puzzle
@@ -18,24 +18,24 @@ sections:
     label: Inside ModeBench
   - id: remax
     label: How replay helps
-last_modified_at: "2026-10-29T07:49:30-04:00"
+  - id: limitations
+    label: Limitations
+last_modified_at: "2026-11-03T00:00:00-05:00"
 explanation_published_at: "2026-10-28T15:51:44-04:00"
 ---
 
 <p>
-  Suppose you ask an AI to solve a math problem. It gets the answer right. Then you ask it to find another way to solve it, and it gives you
-  essentially the same solution. That's a little disappointing. There might be five perfectly good ways to solve the problem, but you're only seeing
-  one.
+  A language model solves a problem correctly. You ask again, and it gives essentially the same solution. There may be several valid ways to solve
+  the problem, but repeated attempts keep returning one. How much does an accuracy score tell us about the alternatives a model can produce?
 </p>
 <p>
-  But if we're using AI to explore what's possible, getting one right answer isn't always enough. For example, a student may need another explanation,
-  a programmer might want an alternative implementation, or an architect may need other designs that satisfy the same constraints. We need AI systems
-  that can help us find alternatives, not just a single right way.
+  Alternatives can be useful: a student may need a different explanation, or a programmer may want to compare implementations. In this work, we
+  study how reinforcement learning changes the diversity of correct solutions and whether training can help models retain more of them.
 </p>
 <h2 id="puzzle">One puzzle, six correct answers</h2>
 <p>
   Consider a triangle with three numbered corners: node 1 at the top, node 2 at the bottom left, and node 3 at the bottom right. Color the corners
-  with <strong>blue, orange and teal</strong> so that connected corners have different colors. Every pair is connected. How many different valid
+  with <strong>blue, orange, and teal</strong> so that connected corners have different colors. Every pair is connected. How many valid
   colorings are there?
 </p>
 <p>
@@ -59,44 +59,44 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
   </figcaption>
 </figure>
 
-<p>An AI that always returns coloring A can be perfectly correct while leaving five valid alternatives unexplored.</p>
+<p>A model that always returns coloring A can be perfectly accurate while leaving five valid alternatives unexplored.</p>
 <p>
   This example separates two questions:
-  <strong>(1) How often is the model able to answer correctly? (2) How many different correct solutions can the AI produce?</strong>
+  <strong>How often does the model answer correctly? And how many different correct solutions does it produce?</strong>
 </p>
 
 <h2 id="accuracy">Correctness does not tell the whole story</h2>
 <p>
-  This is the problem of <strong>mode collapse</strong>: when an AI’s outputs become concentrated on a few solutions. Here, a “mode” means a distinct
-  answer or approach, defined by the task. The illustrative graph below shows two AIs with 90% accuracy. One spreads correct answers evenly across
-  A–F; the other mostly repeats A.
+  We call a distinct valid answer or approach a <strong>solution mode</strong>, with the definition depending on the task. <strong>Mode collapse</strong>
+  occurs when a model’s correct outputs become concentrated on fewer modes during training. The illustration below compares two models with 90%
+  accuracy. One spreads its correct answers evenly across A–F; the other mostly repeats A.
 </p>
 <figure>
   <img
-    alt="Two illustrative AIs are both 90% correct. One spreads correct answers evenly across six solutions; the other puts 97% of correct answers on solution A."
+    alt="Two toy models are both 90% correct. One spreads correct answers evenly across six solutions; the other puts 97% of correct answers on solution A."
     decoding="async"
     loading="lazy"
     src="/assets/research/rlvr/02-same-accuracy.png"
     width="680"
   />
   <figcaption>
-    <em>Explainer figure 2. Illustrative distributions: identical accuracy, very different variety. Letters identify the six coloring modes.</em>
+    <em>Explainer figure 2. Two toy distributions with the same accuracy and different solution diversity. Letters identify the six coloring modes.</em>
   </figcaption>
 </figure>
 
 <p>
-  We found this pattern across <strong>all seven frontier AIs we tested</strong>, spanning GPT, Claude, Grok, Kimi and DeepSeek. In
-  <a href="https://arxiv.org/html/2610.11064v2">our recent study</a>, we tested models on puzzles with multiple verifiable solutions, including graph
-  coloring. Across these AIs, correct answers clustered around a few solutions.
+  In <a href="https://arxiv.org/html/2610.11064v2">our study</a>, correct answers from <strong>all seven frontier models we tested</strong> clustered
+  around a few solutions. The models span GPT, Claude, Grok, Kimi, and DeepSeek. We evaluated them on tasks with multiple verifiable solutions,
+  including graph coloring.
 </p>
 <p>
   For example, we asked OpenAI’s GPT-5.6 Sol to solve 128 graph-coloring problems eight times each. All 1,024 answers were correct. But each problem
-  had 4–12 valid colorings, and the AI found only 1.16 distinct solutions per problem on average. When we compared pairs of answers to the same
+  had 4–12 valid colorings, and the model found only 1.16 distinct solutions per problem on average. When we compared pairs of answers to the same
   problem, 95.1% repeated a coloring.
 </p>
 <figure>
   <img
-    alt="Seven tested AIs average 1.02–1.52 distinct correct colorings in eight attempts, versus uniform references of 4.35–4.40. Accuracy is 97.5–100%. Whiskers show 95% bootstrap intervals."
+    alt="Seven tested models average 1.02–1.52 distinct correct colorings in eight attempts, versus uniform references of 4.35–4.40. Accuracy is 97.5–100%. Whiskers show 95% bootstrap intervals."
     decoding="async"
     loading="lazy"
     src="/assets/research/rlvr/03-measured-concentration.png"
@@ -104,29 +104,27 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
   />
   <figcaption>
     <em
-      >Explainer figure 3. Seven AIs, 128 Level-3 graph problems each, eight answers per problem. Whiskers: 95% bootstrap intervals. Reference:
+      >Explainer figure 3. Seven models, 128 Level-3 graph problems each, eight answers per problem. Whiskers: 95% bootstrap intervals. Reference:
       uniform sampling over valid colorings, matching each problem’s correct-answer count.</em
     >
   </figcaption>
 </figure>
 
 <p>
-  <a href="https://arxiv.org/abs/2310.06452">Earlier research</a> found that training AI with human feedback made answers less varied on summarization
-  and instruction-following tasks. <a href="https://arxiv.org/html/2603.18161v1">Other researchers</a> saw a similar loss of variety in writing tasks,
-  as after AI edits, different people’s essays became more alike in style and meaning. Our puzzles give us a way to measure the gap between the
-  answers the model gives and the set of correct solution modes.
+  Related work has found reduced diversity after <a href="https://arxiv.org/abs/2310.06452">training with human feedback</a> and more similar essays
+  after <a href="https://arxiv.org/html/2603.18161v1">AI-assisted editing</a>. Here, tasks with verifiable solutions let us measure which correct
+  alternatives a model produces, using explicit rules for what counts as different.
 </p>
 <h2 id="training">Why solutions can become concentrated</h2>
 <p>
-  Why does mode collapse happen? We suspect that part of the problem comes from how we train these models. In the setup we study, the AI first
-  generates answers and then a checker scores those answers. The AI is then updated based on the checker-provided scores. However, a checker that only
-  rewards correctness gives every valid solution the same score. It doesn’t care whether the answer is new or one that the AI has given a thousand
-  times.
+  Reinforcement learning with verifiable rewards (<strong>RLVR</strong>) trains a model using answers scored by an automatic checker. When the reward
+  depends only on correctness, every valid solution earns the same score. A solution found once receives the same reward as one repeated a thousand
+  times. The reward gives the model no reason to preserve alternatives.
 </p>
 <p>
-  The training loop reinforces this problem. If the AI already tends to give one solution, that solution shows up more often in training and, as a
-  result, gets more opportunities to be reinforced. As Explainer figure 4 shows, an answer that gets ahead early in training can keep becoming more
-  prevalent until other correct solutions rarely show up.
+  One possible training dynamic follows from this: a solution the model already favors appears more often in its samples and gets more opportunities
+  for reinforcement. An early preference can grow while other correct solutions become rare. Equal rewards do not require this outcome, but they
+  do not prevent it either.
 </p>
 <figure>
   <img
@@ -136,19 +134,19 @@ explanation_published_at: "2026-10-28T15:51:44-04:00"
     src="/assets/research/rlvr/04-feedback.png"
     width="680"
   />
-  <figcaption><em>Explainer figure 4. A possible training dynamic. Equal rewards alone do not force this loop.</em></figcaption>
+  <figcaption><em>Explainer figure 4. A possible feedback loop when training rewards correctness without tracking solution identity.</em></figcaption>
 </figure>
 
 {% include research_figure.liquid image="/assets/research/rlvr/paper-01-training.png" width="1588" height="512" title="Training can improve accuracy
 while losing alternatives" alt="Mode counts across training checkpoints: Dr.GRPO increasingly favors one correct coloring, while Re:Max retains
-several correct coloring modes." caption="Compare the colored bars across checkpoints: grey is invalid; other colors are distinct valid modes. Dr.GRPO
-concentrates on one mode as accuracy improves. Re:Max retains more alternatives in this motivating graph-coloring example. The number above each bar
+several correct coloring modes." caption="Grey marks invalid responses; other colors mark distinct valid modes. Dr.GRPO
+concentrates on one mode as accuracy improves. Re:Max retains more alternatives in this graph-coloring example. The number above each bar
 counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F1" number="1" %}
 
 <h2 id="sampling">More attempts help, but preferences persist</h2>
 <p>
-  If we ask the model more times, does this solve the problem? Sometimes. But extra attempts draw from the AI’s pre-existing preferences. If one
-  alternative has a one-in-a-thousand chance on each independent attempt, even 100 attempts give only about a 9.5% chance of seeing it.
+  More attempts can uncover alternatives, but they still draw from the model’s answer distribution. If a solution has a one-in-a-thousand chance
+  on each independent attempt, 100 attempts give only about a 9.5% chance of seeing it.
 </p>
 <figure>
   <img
@@ -164,12 +162,8 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
 </figure>
 
 <p>
-  Both toy AIs are correct on 90% of independent attempts. One spreads its correct answers equally across A–F; the other assigns 97% to A and 0.6% to
-  each alternative.
-</p>
-<p>
-  Explainer figure 5 shows how an AI’s underlying answer distribution affects how many different correct solutions it finds over repeated attempts.
-  The curves compare an evenly spread AI with one that mostly repeats the same solution.
+  In this example, both models are correct on 90% of attempts. Conditional on being correct, one spreads its answers equally across A–F; the other
+  assigns 97% to A and 0.6% to each alternative. The concentrated model takes more attempts to uncover the other solutions.
 </p>
 <section class="research-illustration" data-mode-illustration aria-labelledby="sampling-title">
   <h3 id="sampling-title">Try it: same accuracy, different variety</h3>
@@ -192,32 +186,19 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
     >With eight attempts: about 1.21 distinct correct modes under concentration, versus 4.37 under even sampling.</output
   >
   <small
-    >Analytical illustration, not a model run or a measured frontier-model result. Expected distinct modes = Σ[1 − (1 − 0.9q)<sup>n</sup>], where q is
-    a mode’s conditional probability given a correct answer. Percentages in the bars are conditional on correctness.</small
+    >Calculated from toy distributions using expected distinct modes = Σ[1 − (1 − 0.9q)<sup>n</sup>], where q is
+    a mode’s probability given a correct answer. Bar percentages are conditional on correctness.</small
   >
   <noscript><p>The static example and figures remain available without JavaScript.</p></noscript>
 </section>
-<h2>Keeping alternatives in the training data</h2>
-<p>
-  <a href="https://github.com/liv-daliberti/remax">Our study</a> asks whether we can prevent mode collapse. We ask, when an AI discovers a different
-  way to solve a problem, can we make sure that the solution remains part of the AI’s training data? We call this approach
-  <strong>mode replay</strong>. We save one example of each new correct solution, then make sure the AI practices it as often as the others. In our
-  experiments, the AI got more answers right and found more ways to solve the problems. We can’t replay a solution it never finds, though. And the
-  rules are much clearer for these puzzles than for something like writing, where two answers can look different and still say the same thing.
-</p>
-<p>
-  Sometimes you need a second explanation before a problem makes sense. Or your code works, but you want to see whether another implementation uses
-  less memory or is easier to read. An architect can have a good design and still need another one when the budget changes. The point of asking for
-  alternatives isn't just to get another answer. It's to have something to compare, so we can decide for ourselves what to do next.
-</p>
-<p><em>Explainer figures 1, 2, 4 and 5 are explanatory illustrations. Explainer figure 3 reports results from our study.</em></p>
+<p><em>Explainer figures 1, 2, 4, and 5 use simplified examples. Explainer figure 3 reports measured results.</em></p>
 
 <section id="modebench">
   <h2>What does ModeBench count as a different solution?</h2>
   <p>
-    ModeBench pairs a correctness verifier with a task-specific mode identity. Two valid outputs count as the same mode when the verifier assigns them
-    the same identity. A different wording alone is insufficient. Depending on the domain, a mode can mean a different valid answer or a different
-    computational route to the same answer.
+    <strong>ModeBench</strong> checks both whether an answer is correct and which solution mode it belongs to. Each task has an explicit rule for
+    identifying modes. Depending on the domain, a different mode can be another valid answer or a different sequence of steps to the same answer.
+    Rewording a solution does not create a new mode.
   </p>
   <p>
     The five domains cover graph coloring, Countdown arithmetic, executable Python, algebraic action sequences (MathIR), and constrained planning
@@ -226,13 +207,13 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
   {% include research_figure.liquid image="/assets/research/rlvr/paper-02-modebench.png" width="1592" height="380" title="Five domains with verifiable
   alternatives" alt="ModeBench examples: different valid graph colorings, Countdown computation trees, executable Python, algebraic action sequences,
   and feasible pantry plans." caption="Each domain shows two valid modes. Mode identity can refer to a different answer or a different computational
-  route, depending on the task. The validators distinguish these explicitly rather than treating different wording as a new mode."
+  route, depending on the task. Each validator checks correctness and assigns a mode identity."
   source="https://arxiv.org/html/2610.11064v2#S2.F2" number="2" %}
 
   <p>
     The paper reports success and diversity separately. <strong>pass@K</strong> asks whether K attempts include a correct answer.
     <strong>Pairwise correct-mode diversity (PCMD)</strong> asks how often two correct responses belong to different modes. If all correct responses
-    use one mode, PCMD is zero; it is undefined when there is insufficient correct-answer support. See
+    use one mode, PCMD is zero. We estimate it only when enough correct responses are available. See
     <a href="https://arxiv.org/html/2610.11064v2#S2.SS1">Section 2.1</a> and <a href="https://arxiv.org/html/2610.11064v2#A1">Appendix A</a> for
     estimators and eligibility rules.
   </p>
@@ -240,36 +221,35 @@ counts distinct correct modes." source="https://arxiv.org/html/2610.11064v2#S0.F
 <section id="remax">
   <h2>How does Re:Max preserve discoveries?</h2>
   <p>
-    For each prompt, retain a verified exemplar of each mode the policy discovers. Rehearse the retained modes uniformly alongside fresh reinforcement
-    learning updates. This gives a rare discovery a continued training signal instead of allowing frequent modes to dominate the replay distribution.
-    Re:Max combines this mechanism with MaxRL; the maintained Re:Dr variant uses Dr.GRPO.
+    Our approach, <strong>mode replay</strong>, stores one verified example of each solution mode discovered for a prompt. During training, we replay
+    those modes uniformly alongside fresh reinforcement learning updates. A solution found once is then practiced as often as one found repeatedly.
+    <strong>Re:Max</strong> combines mode replay with MaxRL; Re:Dr combines it with Dr.GRPO.
   </p>
   {% include research_figure.liquid image="/assets/research/rlvr/paper-07-replay.png" width="1592" height="456" title="Remember a discovery while
   searching for the next one" alt="Reward-only updates discard mode identity; Re:Max combines fresh MaxRL search with uniform replay to retain modes A
-  and B while adding C." caption="Follow the two paths. The top diagram illustrates how a mode can disappear from a batch. Below, Re:Max rehearses one
-  verified exemplar per discovered mode alongside fresh MaxRL updates. This is the paper’s mechanism diagram, not an additional experimental result."
+  and B while adding C." caption="The top path shows how a mode can disappear from a training batch. Below, Re:Max replays one
+  verified example per discovered mode alongside fresh MaxRL updates."
   source="https://arxiv.org/html/2610.11064v2#S3.F7" number="7" %}
 
   <p>
-    The replay bank is built from generated, verified answers. It is not a catalogue of every possible solution, and it cannot rehearse a mode that
-    has never been discovered. The <a href="https://github.com/liv-daliberti/remax">Re:Max guide</a> distinguishes maintained training recipes,
-    saved-result reproduction, and summary-only historical comparisons.
+    Across the tested model scales, objectives, and task difficulties, replay improved both success and solution diversity. It can only preserve
+    modes the model discovers; it has no access to a complete catalogue of solutions. The
+    <a href="https://github.com/liv-daliberti/remax">Re:Max repository</a> includes training recipes and instructions for reproducing the results.
   </p>
 </section>
 <section id="limitations">
-  <h2>What should we conclude—and what remains open?</h2>
+  <h2>What remains open?</h2>
   <p>
-    The frontier-model comparison describes concentration under a particular evaluation protocol; it does not establish how those proprietary models
-    were trained. The training experiments establish results for the tested tasks, objectives, and scales. They do not guarantee that replay preserves
-    every mode or that the same verifier-based approach transfers directly to open-ended writing.
+    Our training experiments show that RLVR can reduce solution diversity and that replay can help retain alternatives on ModeBench. The frontier-model
+    comparison measures their outputs; it cannot establish how those models’ training produced the observed concentration.
   </p>
   <p>
-    The reported frontier example uses 128 Level-3 graph-coloring prompts with eight responses per prompt. Those observed values are separate from the
-    toy distributions above. Likewise, graph-coloring mode identity treats the numbered nodes as distinct; changing the equivalence rule would change
-    the diversity question.
+    ModeBench relies on explicit rules for deciding when solutions differ. For graph coloring, for example, numbered nodes make color swaps distinct
+    solutions. Extending the approach to open-ended tasks such as writing requires a useful definition of solution identity and a reliable way to
+    check it. Replay also leaves the problem of discovering rare or previously unseen solutions open.
   </p>
   <p>
-    For a technical starting point, read <a href="https://arxiv.org/html/2610.11064v2#S2">ModeBench and the metrics</a>,
+    For the technical details, see <a href="https://arxiv.org/html/2610.11064v2#S2">ModeBench and the metrics</a>,
     <a href="https://arxiv.org/html/2610.11064v2#S3">the replay method</a>, and <a href="https://arxiv.org/html/2610.11064v2#S5">the experiments</a>.
   </p>
 </section>
