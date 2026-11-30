@@ -1,8 +1,20 @@
 ---
 permalink: /robots.txt
 ---
+# Opt out of AI training and bulk dataset crawlers.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+# Keep public research pages discoverable, but discourage crawling raw data.
 User-agent: *
-Disallow:
+Disallow: /data/
+Disallow: /data.json
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
 Sitemap: {{ site.baseurl | prepend: site.url }}/research-sitemap.xml
