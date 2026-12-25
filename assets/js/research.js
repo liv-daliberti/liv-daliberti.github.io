@@ -47,4 +47,33 @@
     slider.addEventListener("input", render);
     render();
   }
+  const forecasts = document.querySelector("[data-forecast-illustration]");
+  if (forecasts) {
+    const slider = forecasts.querySelector("input");
+    const buttons = forecasts.querySelectorAll("button");
+    const updates = {
+      supporting: { likelihood: 3, label: "Inspection passes", effect: "The supporting update raises the forecast." },
+      opposing: { likelihood: 1 / 3, label: "Construction delayed", effect: "The opposing update lowers the forecast." },
+      irrelevant: { likelihood: 1, label: "New logo", effect: "The irrelevant update leaves the forecast unchanged." },
+    };
+    let evidence = "supporting";
+    const render = () => {
+      const prior = Number(slider.value) / 100;
+      const update = updates[evidence];
+      const posterior = (update.likelihood * prior) / (1 - prior + update.likelihood * prior);
+      forecasts.querySelector("[data-prior-label]").textContent = `${slider.value}%`;
+      forecasts.querySelector(".forecast-fill").style.width = `${posterior * 100}%`;
+      forecasts.querySelector(".forecast-start").style.left = `${prior * 100}%`;
+      forecasts.querySelector("output").textContent = `${update.label}: ${slider.value}% → ${(posterior * 100).toFixed(1)}%. ${update.effect}`;
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.evidence === evidence)));
+    };
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        evidence = button.dataset.evidence;
+        render();
+      })
+    );
+    slider.addEventListener("input", render);
+    render();
+  }
 })();

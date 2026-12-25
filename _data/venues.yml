@@ -12,6 +12,10 @@
   url: https://sites.google.com/view/automatedrl/accepted-papers?authuser=0
   color: "#4b7bec"
 
+"ICLR":
+  url: https://arxiv.org/abs/2612.33534
+  color: "#276749"
+
 "MATH-AI":
   url: https://mathai-2026.github.io/
   color: "#b83280"

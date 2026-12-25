@@ -1,4 +1,53 @@
 {
+  "inductive-forecasting": {
+    "title": "Can Language Models Forecast Inductively?",
+    "question": "When new evidence arrives, can a language model work out whether—and how much—its forecast should change?",
+    "authors": ["Liv G. d’Aliberti", "Lillio Mok", "Kate Sieck", "Manoel Horta Ribeiro"],
+    "venue": "International Conference on Learning Representations (ICLR 2027)",
+    "status": "Accepted at ICLR 2027",
+    "year": 2027,
+    "first_posted": "2026-12-20",
+    "arxiv": "2612.33534",
+    "version": "2612.33534v1",
+    "paper_url": "https://arxiv.org/abs/2612.33534",
+    "paper_versions": ["https://arxiv.org/abs/2612.33534", "https://doi.org/10.48550/arXiv.2612.33534"],
+    "takeaway": "Models distinguish relevant evidence from topical chatter and use context to infer predictive relationships. Post-training improves forecasting across new domains, but transfer to new predictive structures is less consistent.",
+    "resources": [
+      {
+        "label": "Read the paper",
+        "url": "https://arxiv.org/html/2612.33534v1"
+      },
+      {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2612.33534"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/liv-daliberti/social_sim"
+      },
+      {
+        "label": "Data",
+        "url": "https://huggingface.co/datasets/od2961/inductive-forecasting-data"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2612.33534v1"
+      }
+    ],
+    "path": "/research/inductive-forecasting/",
+    "abstract_label": "Paper summary",
+    "abstract": "We test how language models revise forecasts, infer relationships from context and sparse observations, and transfer forecasting skills. The experiments span prediction markets and synthetic environments, separating forecast accuracy from evidence updating.",
+    "bibtex": "@inproceedings{daliberti2027forecastinductively,\n  title = {Can Language Models Forecast Inductively?},\n  author = {Liv G. d'Aliberti and Lillio Mok and Kate Sieck and Manoel Horta Ribeiro},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year = {2027},\n  note = {Accepted},\n  url = {https://arxiv.org/abs/2612.33534}\n}",
+    "image": "/assets/research/forecasting/paper-02-updating.png",
+    "image_alt": "Forecasting experiment: obtain an initial prediction, introduce supporting, opposing, or topical news, and ask for a revised probability.",
+    "images": [
+      "/assets/research/forecasting/paper-02-updating.png",
+      "/assets/research/forecasting/paper-03-selectivity.png",
+      "/assets/research/forecasting/paper-08-transfer.png"
+    ],
+    "image_width": 1125,
+    "image_height": 315
+  },
   "rlvr-mode-collapse": {
     "title": "Measuring and Mitigating Solution Mode Collapse in RLVR",
     "question": "Do reasoning models get more answers right while finding fewer ways to solve a problem?",

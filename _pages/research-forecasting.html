@@ -1,0 +1,142 @@
+---
+layout: research
+research_id: inductive-forecasting
+permalink: /research/inductive-forecasting/
+title: Can Language Models Forecast Inductively?
+description: When should new evidence change a forecast? An illustrated guide to how language models use evidence, infer predictive relationships, and transfer forecasting skills.
+og_image: /assets/research/forecasting/paper-02-updating.png
+sections:
+  - id: puzzle
+    label: A forecast changes
+  - id: updating
+    label: Which news matters?
+  - id: try-it
+    label: Try an update
+  - id: context
+    label: How much should it matter?
+  - id: transfer
+    label: What transfers?
+  - id: limitations
+    label: What remains open?
+last_modified_at: "2026-12-24T00:00:00-05:00"
+explanation_published_at: "2026-12-24T00:00:00-05:00"
+---
+
+<p>
+  Imagine asking a model whether a museum will open its new wing by June. It says 40%. Then you tell it that the building has passed its final safety
+  inspection. Should the forecast rise? What if the news is that the museum has unveiled a new logo?
+</p>
+<p>
+  A useful forecast connects evidence to an outcome. The challenge is to work out that connection when observations are scarce, then revise it as more
+  evidence arrives. That is the kind of <strong>induction</strong> we study in this paper.
+</p>
+
+<h2 id="puzzle">The same topic can carry very different evidence</h2>
+<p>
+  In our museum example, consider three hypothetical updates. Each mentions the museum, but each has a different relationship to an on-time opening.
+</p>
+<div class="research-flow">
+  <div><strong>Supporting evidence</strong>The final safety inspection passes. One obstacle to opening has been removed.</div>
+  <div>
+    <strong>Opposing evidence</strong>A contractor warns that essential construction may slip into August. The June deadline becomes harder to meet.
+  </div>
+  <div>
+    <strong>Related information</strong>The museum reveals a new logo. Without another connection to the building schedule, this gives little reason
+    to revise.
+  </div>
+</div>
+<p>
+  Even the inspection result needs context: if staffing is the real bottleneck, clearing a building inspection may change little. Being about the same
+  subject is only a starting point. A forecaster needs to ask <strong>what this information changes about the event</strong>.
+</p>
+
+<h2 id="updating">Do models distinguish evidence from topical chatter?</h2>
+<p>
+  We pair 100 unresolved prediction-market questions with fictional supporting, opposing, or irrelevant updates. Models first forecast with web
+  search, then revise with search disabled. Across nine models, relevant updates produce 1.9–7.5 times larger moves than topical updates, conditional
+  on revising. See <a href="https://arxiv.org/html/2612.33534v1#S2.SS1">Experiment 1</a>.
+</p>
+{% include research_figure.liquid image="/assets/research/forecasting/paper-02-updating.png" width="1125" height="315" title="Hold the question fixed;
+change the evidence" alt="Experiment sequence: choose a prediction-market question, obtain an initial forecast, supply a fictional news update, and
+ask for a revised probability without search." caption="The update is a controlled intervention: we choose its relationship to the outcome."
+source="https://arxiv.org/html/2612.33534v1#S1.F2" number="2" %} {% include research_figure.liquid
+image="/assets/research/forecasting/paper-03-selectivity.png" width="877" height="698" title="Which updates move the forecast?" alt="Across tested
+models, supporting updates raise forecasts, opposing updates lower them, and topical updates produce smaller changes." caption="Measured probability
+revisions, grouped by the update’s relationship to the outcome. This is panel (a) of the paper figure."
+source="https://arxiv.org/html/2612.33534v1#S1.F3" number="3(a)" compact=true %}
+
+<h2 id="try-it">Try it: a forecast before and after new evidence</h2>
+<p>
+  Here is a small arithmetic illustration using the museum example. Suppose a passed inspection is three times as likely if the wing opens on time as
+  if it does not. Bayes’ rule multiplies the prior odds by three. Starting at 40%, that gives a revised forecast of about 67%.
+</p>
+<section class="research-illustration" data-forecast-illustration aria-labelledby="forecast-title">
+  <h3 id="forecast-title">Will the museum wing open by June?</h3>
+  <p>Choose an update, then change the starting probability.</p>
+  <div class="research-controls">
+    <button type="button" data-evidence="supporting" aria-pressed="true">Inspection passes</button>
+    <button type="button" data-evidence="opposing" aria-pressed="false">Construction delayed</button>
+    <button type="button" data-evidence="irrelevant" aria-pressed="false">New logo</button>
+  </div>
+  <label for="forecast-prior">Starting probability: <span data-prior-label>40%</span></label>
+  <input id="forecast-prior" type="range" min="10" max="90" step="5" value="40" />
+  <div class="forecast-meter" aria-hidden="true">
+    <div class="forecast-fill" style="width: 66.6667%"></div>
+    <span class="forecast-start" style="left: 40%"></span>
+  </div>
+  <output for="forecast-prior" aria-live="polite">Inspection passes: 40% → 66.7%. The supporting update raises the forecast.</output>
+  <small>
+    Illustrative assumptions: likelihood ratios are 3 for the passed inspection, 1/3 for the delay, and 1 for the logo. Revised probability = Lp / (1
+    − p + Lp), where p is the starting probability and L is the likelihood ratio. The vertical mark shows the starting forecast. These invented values
+    illustrate updating; this demo does not call a model or report experimental results.
+  </small>
+  <noscript><p>At a 40% starting probability, these assumptions give 66.7%, 18.2%, and 40%, respectively.</p></noscript>
+</section>
+<p>
+  The arithmetic assumes that we already know how informative the evidence is. In a new situation, that is precisely what a forecaster must work out.
+  If two museums have different remaining obstacles, the same passed inspection need not imply the same update.
+</p>
+
+<h2 id="context">Can models infer how much evidence should matter?</h2>
+<p>
+  In <a href="https://arxiv.org/html/2612.33534v1#S2.SS2">Coin City</a>, campaign news affects polling strongly or weakly. Models use contextual cues
+  to infer the applicable relationship, then rely increasingly on direct observations as they accumulate.
+</p>
+<p>
+  Think of learning about the museum from comparable projects. When little is known about this wing, other projects can help you form an initial
+  expectation. As its own schedule and inspection history become available, those observations should help you reassess whether the comparison was
+  useful. Context gives you a starting point that evidence can correct.
+</p>
+
+<h2 id="transfer">Does learning to forecast carry over?</h2>
+<p>
+  Post-training transfers more reliably across domains than across predictive structures. Historical-market training also improves held-out forecast
+  accuracy, particularly for smaller models. <a href="https://arxiv.org/html/2612.33534v1#S3">Experiments 3–4</a> test these boundaries.
+</p>
+{% include research_figure.liquid image="/assets/research/forecasting/paper-08-transfer.png" width="751" height="208" title="Accuracy gains depend on
+the starting model" alt="Held-out Brier scores before and after training across Qwen3 model sizes, alongside prediction-market and frontier-model
+references; the largest training gain is at the smallest model size." caption="Lower Brier scores indicate better forecasts. Points include individual
+training seeds; the dashed line is the contemporaneous prediction-market reference." source="https://arxiv.org/html/2612.33534v1#S3.F8" number="8" %}
+<p>
+  A domain change could replace a museum opening with a library opening while leaving the scheduling logic intact. A structural change would alter
+  that logic: perhaps each delay creates a backlog that persists after the original problem is fixed. Recognizing familiar vocabulary and adapting to
+  a different process place different demands on a forecaster.
+</p>
+
+<h2 id="limitations">What can these tests establish?</h2>
+<p>
+  The results support inductive forecasting behavior, with important limits. Synthetic worlds simplify reality, and better accuracy alone does not
+  establish better evidence updating. A separate shorter-training diagnostic found mixed effects on directional updating. See the
+  <a href="https://arxiv.org/html/2612.33534v1#S5">discussion and limitations</a>.
+</p>
+<p>
+  For the underlying materials, explore the <a href="https://github.com/liv-daliberti/social_sim">code and reproduction guide</a> and
+  <a href="https://huggingface.co/datasets/od2961/inductive-forecasting-data">released data</a>. The museum scenario and interactive calculation above
+  are teaching examples; the linked paper figures show measured experiments.
+</p>
+<p>
+  <small
+    >Paper figures reproduced without changes from d’Aliberti et al., <a href="https://arxiv.org/abs/2612.33534">arXiv:2612.33534v1</a>, under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small
+  >
+</p>

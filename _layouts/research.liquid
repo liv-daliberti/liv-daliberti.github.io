@@ -38,7 +38,7 @@ layout: default
   {% endif %}
   <div class="research-body">{{ content }}</div>
   <section class="research-abstract" id="abstract" aria-labelledby="abstract-title">
-    <h2 id="abstract-title">Paper abstract</h2>
+    <h2 id="abstract-title">{{ paper.abstract_label | default: 'Paper abstract' }}</h2>
     <p>{{ paper.abstract }}</p>
   </section>
   <section class="research-citation" id="citation" aria-labelledby="citation-title">
