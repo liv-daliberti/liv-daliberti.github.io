@@ -1,5 +1,17 @@
+# Opt out of AI training and bulk dataset crawlers.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+# Keep public research pages discoverable, but discourage crawling raw data.
 User-agent: *
-Disallow:
+Disallow: /data/
+Disallow: /data.json
 
 Sitemap: https://liv-daliberti.github.io/sitemap.xml
 Sitemap: https://liv-daliberti.github.io/research-sitemap.xml

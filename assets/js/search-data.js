@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-research-explained",
           title: "research explained",
-          description: "Questions, methods, and findings from my research on solution diversity, reasoning shifts, and behavioral consistency in reinforcement learning.",
+          description: "Questions, methods, and findings from my research on inductive forecasting, solution diversity, reasoning shifts, and behavioral consistency in reinforcement learning.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/research/";
@@ -116,6 +116,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-can-language-models-forecast-inductively-was-accepted-as-a-poster-at-socialagent-at-neurips-2026",
           title: 'Can Language Models Forecast Inductively? was accepted as a poster at SocialAgent at...',
+          description: "",
+          section: "News",},{id: "news-can-language-models-forecast-inductively-was-accepted-at-iclr-2027-read-the-illustrated-explainer",
+          title: 'Can Language Models Forecast Inductively? was accepted at ICLR 2027! Read the illustrated...',
           description: "",
           section: "News",},{
         id: 'social-bluesky',
