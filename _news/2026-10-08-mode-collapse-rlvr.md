@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Preprint released: <a href="https://arxiv.org/abs/2610.11064">Measuring and Mitigating Solution Mode Collapse in RLVR</a>, accepted to <a href="https://mathai-2026.github.io/">MATH-AI at NeurIPS 2026</a>.
+Our preprint, <a href="https://arxiv.org/abs/2610.11064">Measuring and Mitigating Solution Mode Collapse in RLVR</a>, is out! It's also been accepted to <a href="https://mathai-2026.github.io/">MATH-AI at NeurIPS 2026</a>.

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-<a href="https://arxiv.org/abs/2605.21214">Behavior-Consistent Deep Reinforcement Learning</a> was accepted to <a href="https://sites.google.com/view/automatedrl/accepted-papers?authuser=0">AutoRL at RLC 2026</a>.
+Our paper, <a href="https://arxiv.org/abs/2605.21214">Behavior-Consistent Deep Reinforcement Learning</a>, was accepted to <a href="https://sites.google.com/view/automatedrl/accepted-papers?authuser=0">AutoRL at RLC 2026</a>!

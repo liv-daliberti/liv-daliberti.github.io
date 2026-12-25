@@ -3,114 +3,100 @@ layout: research
 research_id: illusion-of-insight
 permalink: /research/illusion-of-insight/
 title: The Illusion of Insight in Reasoning Models
-description: We study over a million reasoning traces to ask whether models’ “aha” moments improve accuracy, and when prompting reconsideration helps.
+description: A model saying “wait” can look like self-correction. We followed over a million reasoning traces to see whether changing approach actually helped.
 og_image: /assets/img/publication_preview/illusion-insight.png
 sections:
   - id: question
-    label: The question
+    label: Why we looked
   - id: definition
-    label: What counts as insight?
+    label: Defining an “aha” moment
   - id: results
-    label: The results
+    label: What the traces showed
   - id: uncertainty
-    label: Why uncertainty matters
+    label: Prompting another attempt
   - id: use
-    label: Using the findings
+    label: Evaluating self-correction
   - id: limitations
-    label: Limitations
-last_modified_at: "2026-11-03T00:00:00-05:00"
+    label: What this leaves open
+last_modified_at: "2026-12-25T00:00:00-05:00"
 explanation_published_at: "2026-10-28T15:51:44-04:00"
 ---
 
-<h2 id="question">Does changing approach help a model get the answer right?</h2>
+<h2 id="question">Saying “wait” is a pretty low bar</h2>
 
-A model starts solving a problem, says “wait, let me reconsider,” and tries another approach. If it then gives the right answer, it is tempting to call this an “aha” moment. But does changing approach actually improve its chances of solving the problem?
+A model starts down the wrong path, writes “wait, let me reconsider,” and eventually gets the answer right. It's easy to read that as a little moment of insight. I wanted to know how much credit we should give it.
 
-In _The Illusion of Insight in Reasoning Models_, we study this question throughout reinforcement learning. We track changes in reasoning across training checkpoints and test whether they are associated with better answers.
+If changing approach is helping, we should be able to see that across more than a few convincing examples. We should also be able to follow the behavior as the model learns. So we trained models, saved checkpoints along the way, and kept asking the same problems.
 
 {% include research_figure.liquid
   image="/assets/research/insight/paper-01-aha.png"
   width="896"
   height="648"
-  title="The idea of an “aha” moment"
+  title="The “aha” story we wanted to test"
   alt="Schematic: two earlier checkpoints answer an age-ordering problem incorrectly; a later checkpoint says Wait and answers Alice correctly."
-  caption="Earlier checkpoints fail; a later checkpoint changes approach and succeeds. This schematic illustrates the claim we test. A successful example alone cannot tell us whether reconsideration helped."
+  caption="A model that previously failed changes approach and succeeds. One example like this is interesting, but it cannot tell us how often reconsidering helps."
   source="https://arxiv.org/html/2601.00514v2#S1.F1"
   number="1"
   compact=true
 %}
 
-<div class="research-metrics">
-  <div class="research-metric"><strong>1M+</strong><span>reasoning traces in the analysis</span></div>
-  <div class="research-metric"><strong>3 domains</strong><span>mathematics, cryptic crosswords, and Rush Hour puzzles</span></div>
-  <div class="research-metric"><strong>Across training</strong><span>evaluations at intermediate checkpoints</span></div>
-</div>
+We analyzed more than a million reasoning traces, primarily from Qwen2.5 and Llama models, across training checkpoints and decoding temperatures. The tasks were mathematics, cryptic crosswords, and Rush Hour puzzles. Each gives us a way to check the answer, and each allows a model to get stuck and try something else.
 
 {% include research_figure.liquid
   image="/assets/research/insight/paper-03-domains.png"
   width="1828"
   height="628"
-  title="Three tasks, three kinds of reasoning"
+  title="Different ways to get stuck"
   alt="Example cryptic crossword, a polynomial solved by factoring, and a Rush Hour sliding-block puzzle."
-  caption="A shift can involve reinterpreting a crossword clue, changing a mathematical approach, or revising a plan in a sliding-block puzzle. We study these three domains to compare different kinds of reasoning."
+  caption="A model might reinterpret a crossword clue, abandon a mathematical derivation, or change its plan for moving the cars. These are the three domains in our experiments."
   source="https://arxiv.org/html/2601.00514v2#S3.F3"
   number="3"
 %}
 
-We analyze more than a million traces from Qwen2.5 and Llama models, varying the task, training checkpoint, and decoding temperature. The [data and methods sections](https://arxiv.org/html/2601.00514v2#S4) describe the evaluation.
+<h2 id="definition">We needed a definition we could actually test</h2>
 
-<h2 id="definition">What would count as an “aha” moment?</h2>
+We call a change of approach within a response a **reasoning shift**. A phrase like “let's check” doesn't necessarily qualify: the model might just repeat the same calculation. We used an annotation pipeline, checked against human annotations, to look for changes in strategy.
 
-We call a change of approach within a response a **reasoning shift**. For an **“aha” event**, we require three things:
+For an **“aha” event**, we set a higher bar. On the same problem:
 
-1. Earlier checkpoints consistently failed on the problem.
-2. Earlier checkpoints rarely produced traces with shifts on that problem.
-3. At the new checkpoint, traces with a shift have higher accuracy than traces overall.
+1. Earlier checkpoints had consistently failed.
+2. Those checkpoints had rarely produced reasoning shifts.
+3. At the new checkpoint, responses containing a shift were more accurate than responses overall.
 
-We estimate these quantities from repeated responses to the same problem. The definition lets us test whether a new behavior is useful, rather than infer insight from a single convincing example.
+That last condition matters. A new behavior that doesn't help solve the problem is a weak basis for calling something insight. We estimate these quantities from repeated responses; the formal event belongs to a problem–checkpoint pair, rather than to one impressive trace. The [definition](https://arxiv.org/html/2601.00514v2#S3) and [annotation details](https://arxiv.org/html/2601.00514v2#A2) are in the paper.
 
-<div class="research-flow" aria-label="Three distinct questions in the study">
-  <div><strong>Detect a shift</strong>Does the model change how it approaches the problem?</div>
-  <div><strong>Measure accuracy</strong>Are responses with a shift more likely to be correct?</div>
-  <div><strong>Trigger reconsideration</strong>Can an external prompt help when the model is uncertain?</div>
-</div>
+<h2 id="results">The shifts usually weren't helping</h2>
 
-A phrase such as “let’s check” might introduce a new approach or simply repeat a calculation. Our annotation pipeline checks for a change in strategy, with validation against human annotations. See the [formal definition](https://arxiv.org/html/2601.00514v2#S3) and [annotation details](https://arxiv.org/html/2601.00514v2#A2).
-
-<h2 id="results">What did the study find?</h2>
-
-**Spontaneous shifts were rare and seldom improved accuracy.** They did not become more frequent with training, and their effect varied with decoding temperature and uncertainty. We found little support for the idea that these shifts develop into a reliable mechanism for self-correction.
-
-**Prompting reconsideration helped, especially under high uncertainty.** In paired experiments, we compared a baseline response with a second pass prompted to reconsider. The second pass improved accuracy by 8.41 percentage points on MATH-500, with smaller gains in the other domains. Gains were larger on high-entropy instances.
+Spontaneous changes of approach were rare and seldom accompanied better answers. We also didn't find a reliable transition during training where they suddenly became useful. The pattern varied by task and temperature, but the broad story of a model learning to correct itself through these moments did not hold up in our experiments.
 
 {% include research_figure.liquid
   image="/assets/research/insight/paper-04-prevalence.png"
   width="896"
   height="560"
-  title="Few events meet the “aha” criteria"
+  title="Very few cases cleared the “aha” bar"
   alt="Heatmap of formal aha-event prevalence for Qwen2.5-1.5B at temperature 0.7: values range from 0.57 percent to 2.99 percent as thresholds vary."
-  caption="Each cell uses different thresholds for prior failure and prior stability. For Qwen2.5-1.5B at temperature 0.7, fewer than 3% of problem–checkpoint pairs qualify under any of the settings shown."
+  caption="For Qwen2.5-1.5B at temperature 0.7, fewer than 3% of problem–checkpoint pairs qualify under any of the thresholds shown. We vary how much prior failure and prior stability the definition requires."
   source="https://arxiv.org/html/2601.00514v2#S6.F4"
   number="4"
   compact=true
 %}
 
-The [results section](https://arxiv.org/html/2601.00514v2#S6) reports spontaneous shifts and externally triggered reconsideration separately.
+This is an association, so it doesn't mean that changing approach caused an answer to be wrong. A model might reconsider because it is already struggling. But it does mean we can't point to the presence of a shift and assume the model has found a useful way to self-correct.
 
-<h2 id="uncertainty">When should a model reconsider?</h2>
+<h2 id="uncertainty">Asking the model to reconsider was a different story</h2>
 
-Token entropy measures how spread out a model’s next-token probabilities are. At higher entropy, probability is less concentrated on a few continuations. We use this signal to decide when to prompt reconsideration.
+We also ran a separate experiment: generate an answer, then prompt a second attempt with a reconsideration cue. That improved accuracy by **8.41 percentage points on MATH-500**. The gains on crosswords were much smaller, and on Rush Hour they were negligible in absolute terms because baseline accuracy was so low.
 
-The timing matters. Spontaneous shifts did not become reliably helpful under high uncertainty, but externally triggered shifts did. Entropy helps us select an intervention; it does not tell us directly whether an answer is wrong. The [intervention protocol](https://arxiv.org/html/2601.00514v2#S5.SS3) gives the details.
+The extra attempt was particularly useful when the model was uncertain. We measured uncertainty using token entropy: how spread out its probabilities were over possible next tokens. High entropy helped identify cases where another attempt had more value.
 
-<h2 id="use">How can researchers use this result?</h2>
+It did not uncover a hidden set of cases where spontaneous shifts reliably helped. Prompting another attempt and observing a model change approach on its own are different experiments. I think that distinction is easy to lose when both get described as “reflection.” The [intervention section](https://arxiv.org/html/2601.00514v2#S5.SS3) and [results](https://arxiv.org/html/2601.00514v2#S6) keep them separate.
 
-To evaluate self-correction, we need to measure whether a revision improves accuracy across repeated attempts. Examples of a model saying “wait” and then succeeding are a starting point, but they do not establish how often the behavior helps.
+<h2 id="use">What would convince us that self-correction works?</h2>
 
-Our results suggest testing when to intervene during inference, using uncertainty to guide that choice. The [code repository](https://github.com/liv-daliberti/Illusion-of-Reasoning) includes the training, inference, and analysis code.
+A good example is a reason to investigate. To establish that a behavior helps, we need repeated comparisons, a definition of the behavior, and a measure of whether it improves the answer. Our [code](https://github.com/liv-daliberti/Illusion-of-Reasoning) includes the training, inference, and analysis setup we used to do that here.
 
-<h2 id="limitations">Scope and limitations</h2>
+<h2 id="limitations">The limits of reading a reasoning trace</h2>
 
-We study two model families and three reasoning domains. The results depend on how we detect shifts, define “aha” events, and measure uncertainty. Written traces also give us only a partial view of a model’s computation.
+Our detector looks for changes expressed in the model's written response. It can miss changes the model never puts into words and can mistake language for a deeper change. We also study a limited set of model families and tasks with checkable answers; open-ended reasoning and multi-turn interaction may look different.
 
-The study tests a specific claim about spontaneous changes of approach during reinforcement learning. Other forms of self-correction, including methods with external feedback, require their own evaluation. See the paper’s [limitations](https://arxiv.org/html/2601.00514v2#S8).
+I wouldn't read this paper as “self-correction is impossible.” We tested a particular account of how it happens during RL training, and found little support for that account. A question we raise in the discussion is why RL improves performance if these spontaneous shifts do so little to explain the improvement. The paper discusses the [remaining limitations](https://arxiv.org/html/2601.00514v2#S8).

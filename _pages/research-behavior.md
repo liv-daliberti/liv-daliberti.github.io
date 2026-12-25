@@ -3,127 +3,108 @@ layout: research
 research_id: behavior-consistent-rl
 permalink: /research/behavior-consistent-rl/
 title: Behavior-Consistent Deep Reinforcement Learning
-description: Independently trained RL agents can earn similar rewards and behave differently. We study how QED makes their behavior more consistent across runs.
+description: Change the random seed and you can get a very different RL agent. We study how to make independent runs learn more similar behavior.
 og_image: /assets/img/publication_preview/behavior-consistent-rl.png
 sections:
   - id: question
-    label: The question
+    label: The random-seed problem
   - id: entropy
-    label: The intuition
+    label: Why entropy can help
   - id: qed
-    label: How QED works
+    label: Building QED
   - id: results
-    label: Results and tradeoffs
+    label: What worked, and at what cost
   - id: use
-    label: When it is useful
+    label: When we want consistency
   - id: limitations
-    label: Limitations
-last_modified_at: "2026-11-03T00:00:00-05:00"
+    label: The remaining problems
+last_modified_at: "2026-12-25T00:00:00-05:00"
 explanation_published_at: "2026-10-28T15:51:44-04:00"
 ---
 
-<h2 id="question">Two successful agents can still behave differently</h2>
+<h2 id="question">How much did that random seed change?</h2>
 
-Train the same reinforcement learning algorithm several times, changing only the random seed. The resulting agents may earn similar rewards while choosing different actions and moving in different ways. How can we make their behavior more consistent across runs?
+Run the same RL algorithm again, with the same task and a different random seed, and you can end up with a noticeably different agent. Sometimes the rewards look about the same. Watch the agents move, though, and they may have learned quite different ways to do the task.
+
+That makes improving an RL system frustrating. If I change a reward function and the agent starts behaving differently, I'd like to know whether my change did anything. It's hard to tell when retraining alone can give me a different behavior.
 
 {% include research_figure.liquid
   image="/assets/research/behavior/paper-01-rollouts.png"
   width="1884"
   height="704"
-  title="Same task, different movements"
+  title="The difference is visible in the rollouts"
   alt="Three cheetah_run rollouts with standard entropy tuning vary in posture and trajectory; the QED rollouts have more similar movements."
-  caption="Each panel shows three independent training runs: standard entropy tuning on the left, QED on the right. Blue marks more similar states at a given timestep; red marks larger differences, measured by mean pairwise distance between state vectors."
+  caption="Three independent runs of cheetah_run under standard entropy tuning, on the left, and QED, on the right. Blue means the agents are in more similar states at that timestep; red means they are farther apart."
   source="https://arxiv.org/html/2605.21214v3#S1.F1"
   number="1"
 %}
 
-In _Behavior-Consistent Deep Reinforcement Learning_, we study how to learn policies that perform well **and** behave similarly across independent training runs. We compare their action distributions, allowing each policy to remain stochastic.
+We wanted to make this something we could optimize for. In **behavior-consistent RL**, we ask for policies that perform well and have similar action distributions across independent runs. They can still be stochastic. We're trying to control how much retraining changes the behavior.
 
-<div class="research-metrics">
-  <div class="research-metric"><strong>18 tasks</strong><span>continuous-control tasks in dm_control</span></div>
-  <div class="research-metric"><strong>10 seeds</strong><span>independent runs per method</span></div>
-  <div class="research-metric"><strong>About 100×</strong><span>lower policy divergence with comparable returns at suitable QED settings</span></div>
-</div>
+<h2 id="entropy">More randomness can make runs more alike</h2>
 
-We evaluate both reward and behavioral similarity. The [main experiments](https://arxiv.org/html/2605.21214v3#S6) report how these outcomes change with the base algorithm and QED settings.
+Maximum-entropy RL rewards an agent for task performance and for keeping some spread in its action distribution. The temperature controls the balance. Increasing it pulls policies toward a common uniform prior, so differences in their value estimates have less influence on which actions they choose.
 
-<h2 id="entropy">Why might maximum-entropy RL help?</h2>
-
-Maximum-entropy reinforcement learning rewards both task performance and entropy, encouraging a broader distribution over actions. The temperature controls the balance. A higher temperature draws policies toward a shared uniform prior, which can make independent runs more alike.
-
-For Boltzmann policies, we prove that setting temperature in proportion to disagreement between Q-functions bounds the KL divergence between policies. This result motivates QED; the practical method uses an estimate of disagreement available within a single run.
+We prove a bound on the KL divergence between Boltzmann policies when their shared temperature scales with disagreement between their Q-values. That result uses a finite action space and access to both sets of Q-values. It gives us a reason to try adaptive temperature tuning; the practical continuous-control algorithm still needs its own evaluation.
 
 <section class="research-illustration" data-policy-illustration aria-labelledby="prior-title">
-  <h3 id="prior-title">Try it: move two policies toward a shared prior</h3>
-  <p>These toy policies prefer opposite actions. Move the slider to mix each with the same uniform distribution.</p>
+  <h3 id="prior-title">A small example with two actions</h3>
+  <p>One policy strongly prefers action A; the other prefers B. Mix both with the same uniform distribution and watch their disagreement shrink.</p>
   <label for="prior-weight">Weight on the shared uniform prior</label>
   <input id="prior-weight" type="range" min="0" max="100" value="0">
-  <output for="prior-weight" aria-live="polite">At zero shared-prior weight, the toy policies choose action A with probabilities 90% and 10%.</output>
-  <small>This illustration mixes probabilities linearly to show how a shared prior can reduce divergence. QED uses temperature tuning. The display reports one-way KL; the experiments use symmetric KL.</small>
-  <noscript><p>As the shared-prior mixture weight reaches 100%, both toy policies become uniform and their KL divergence is zero.</p></noscript>
+  <output for="prior-weight" aria-live="polite">Before mixing, the policies choose action A with probabilities 90% and 10%.</output>
+  <small>This is a linear mixture to illustrate the idea. QED adjusts temperature instead. The display uses one-way KL; our experiments use symmetric KL.</small>
+  <noscript><p>At 100% weight, both policies are uniform and their KL divergence is zero.</p></noscript>
 </section>
 
-See [behavior-consistent RL](https://arxiv.org/html/2605.21214v3#S3) and [high-temperature maximum-entropy RL](https://arxiv.org/html/2605.21214v3#S4) for the formal definitions and assumptions.
+We could make every run agree by giving every agent the same useless policy. Keeping performance is part of the problem. Simply turning entropy up can make training unstable, because the critic gets queried on actions its data don't cover well. We study that failure in [Section 5.2](https://arxiv.org/html/2605.21214v3#S5.SS2).
 
-<h2 id="qed">What is Q-value Expectile Disagreement?</h2>
+<h2 id="qed">A disagreement signal we can get from one run</h2>
 
-**QED** adjusts the entropy temperature at each state using disagreement between two critics: networks that estimate the value of an action. Both critics belong to the same training run, so the method does not need to train and compare several agents at once.
+Training several agents just to decide how to update one would be expensive. **Q-value Expectile Disagreement (QED)** uses the two critics already available within a single run. These networks estimate action values, and we use their disagreement as a proxy for how much value estimates might differ across runs.
 
-QED samples actions from the current policy and summarizes the critics’ disagreement with an upper expectile, which puts more weight on larger differences. This raises temperature where value estimates disagree and lowers it as they converge, subject to temperature bounds.
+At each state, QED samples actions from the current policy and compares the critics' estimates. It summarizes the differences with an upper expectile, which weights larger discrepancies more heavily. That signal sets the entropy temperature, subject to lower and upper bounds.
 
-There is a practical complication: high entropy can push the policy toward actions poorly covered by its training data, where value estimates are unreliable. The [algorithm section](https://arxiv.org/html/2605.21214v3#S5) explains how we estimate disagreement and address this instability.
+Sampling from the current policy matters here. Searching over every possible action for the largest disagreement can lead us straight to actions where both critics are extrapolating badly. We want a useful disagreement estimate, rather than one extreme error dictating the update. The [algorithm section](https://arxiv.org/html/2605.21214v3#S5) gives the details.
 
-<div class="research-flow" aria-label="QED at a conceptual level">
-  <div><strong>Compare critics</strong>Measure how much two value estimates disagree within one run.</div>
-  <div><strong>Adjust temperature</strong>Encourage more entropy where disagreement is higher.</div>
-  <div><strong>Evaluate across runs</strong>Measure both reward and similarity between the learned policies.</div>
-</div>
+<h2 id="results">We could reduce divergence without giving up the reward</h2>
 
-<h2 id="results">What improved, and what are the tradeoffs?</h2>
-
-Across 18 continuous-control tasks in dm_control, QED reduced divergence between independently trained policies by about two orders of magnitude at suitable settings, while maintaining comparable returns. We evaluated it with two base algorithms, SAC-LN and MAD-SAC.
+We tested QED on **18 continuous-control tasks**, with **10 random seeds** per method, using SAC-LN and MAD-SAC as base algorithms. With suitable settings, policy divergence fell by about **two orders of magnitude**, with comparable returns.
 
 {% include research_figure.liquid
   image="/assets/research/behavior/paper-03-results.png"
   width="1884"
   height="616"
-  title="Measure both return and consistency"
+  title="How similar were the policies, and how well did they perform?"
   alt="Normalized return versus pairwise symmetric pre-tanh KL across 18 tasks, plus the width of a bootstrapped return interval."
-  caption="Panel (a) compares return with policy divergence: lower KL means more similar action distributions across runs. Panel (b) shows the width of 95% bootstrap intervals for interquartile-mean returns, a separate measure of performance variability."
+  caption="Panel (a) compares return with policy divergence. Lower KL means more similar action distributions. Panel (b) shows the width of 95% bootstrap intervals for interquartile-mean returns, which measures a different kind of variability."
   source="https://arxiv.org/html/2605.21214v3#S6.F3"
   number="3"
 %}
 
-Stronger consistency constraints can lower returns and slow learning. The tradeoff depends on the base algorithm and temperature schedule. Settings that work well for MAD-SAC may be too strong for a less stable learner, and reductions in return variance also vary by algorithm.
+There is a cost to pushing this too far. Stronger consistency constraints can lower returns and slow learning. The base algorithm matters too: MAD-SAC handled stronger constraints better than SAC-LN in our experiments. Reduced variation in return was also algorithm-dependent.
 
 {% include research_figure.liquid
   image="/assets/research/behavior/paper-05-temperature.png"
   width="1396"
   height="552"
-  title="Adapting temperature helps preserve performance"
+  title="Adapting temperature worked better than fixing it"
   alt="Return-versus-KL plot comparing fixed entropy coefficients in green with adaptive QED settings in blue."
-  caption="KL decreases from left to right. At comparable divergence, adaptive QED retains higher returns than the fixed-temperature settings tested here."
+  caption="KL decreases from left to right. At comparable divergence, QED retains higher returns than the fixed-temperature settings tested here. A large constant temperature can buy similarity at a substantial performance cost."
   source="https://arxiv.org/html/2605.21214v3#S6.F5"
   number="5"
 %}
 
-| Quantity                    | What to inspect                                                               |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| Return                      | Does the agent still solve the control task well?                             |
-| Inter-run policy divergence | Do independent training runs produce similar action distributions?            |
-| Return variability          | How stable is performance across independent runs?                            |
-| Sample efficiency           | How much interaction is needed to reach the desired behavior and performance? |
+We measure divergence on states visited by each method's policies. Different methods can therefore be compared on different state distributions. The [evaluation protocol](https://arxiv.org/html/2605.21214v3#A5) explains that choice and what it means for interpreting these plots.
 
-The [evaluation protocol](https://arxiv.org/html/2605.21214v3#A5) compares policies on states visited by each method. Comparisons between methods therefore reflect both their action distributions and the states they reach.
+<h2 id="use">Making reward changes easier to interpret</h2>
 
-<h2 id="use">When is behavioral consistency useful?</h2>
+I care about consistency here because it makes it easier to reason about an algorithm change, debug an agent, or tune a reward. Similar final scores don't tell us whether the same behavior was learned.
 
-Consistency matters when we want to understand what a training change actually did. If two runs behave differently before we change anything, it becomes harder to tell whether a new reward or algorithm caused an improvement.
+That doesn't make diversity undesirable everywhere. Our [mode-collapse paper]({{ '/research/rlvr-mode-collapse/' | relative_url }}) asks whether one model can retain several correct solutions. Here, we're asking how much independent runs of a training procedure differ. Those are different things to control.
 
-We still need to evaluate performance: two agents can behave similarly and both fail. In other settings, we may want several different strategies. Our [RLVR mode-collapse work]({{ '/research/rlvr-mode-collapse/' | relative_url }}) studies diversity among one model’s correct solutions; this paper studies consistency across independent training runs.
+<h2 id="limitations">Where the disagreement estimate falls short</h2>
 
-<h2 id="limitations">Scope and limitations</h2>
+Two critics in one run don't give us direct access to every other run. QED depends on their disagreement being informative, and that disagreement can take a long time to disappear. Higher-dimensional tasks also make the performance–consistency tradeoff harder. We haven't solved consistency over arbitrarily long behavior sequences.
 
-The experiments cover continuous control with the tested algorithms. Disagreement between two critics is a proxy for differences across runs, and its usefulness depends on how well those critics represent that variation. The formal bound applies to Boltzmann policies under the stated assumptions; QED’s behavior is evaluated empirically.
-
-See the [paper’s limitations](https://arxiv.org/html/2605.21214v3#S6.SS5) for the remaining challenges. The earlier [similar-behavior repository](https://github.com/liv-daliberti/similar-behavior) contains project experiments; the current QED method and settings are described in the paper.
+The [limitations section](https://arxiv.org/html/2605.21214v3#S6.SS5) discusses these issues. The earlier [similar-behavior repository](https://github.com/liv-daliberti/similar-behavior) contains project experiments; the QED method and settings are described in the paper.

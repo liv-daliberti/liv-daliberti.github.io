@@ -9,7 +9,7 @@ last_name: d'Aliberti
 contact_note: >
   You can reach me at liv.daliberti@princeton.edu.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton University. I study how AI agents learn behavior during training, with a focus on reliability, interpretability, and empirical evaluation.
+  I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton University. I study how training changes the behavior of AI agents, especially in reinforcement learning.
 footer_text: >
 keywords: Liv d'Aliberti, Liv G. d'Aliberti, Liv Galliker d'Aliberti, Liv Daliberti, Liv G Daliberti, Liv D'Aliberti, Princeton Computer Science, RLVR, solution mode collapse, ModeBench, Re:Max, reinforcement learning, machine behavior, AI reasoning, reliable AI, interpretable AI, decision-making systems # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)

@@ -3,7 +3,7 @@ layout: about
 title: about
 seo_title: Liv d'Aliberti | Princeton Computer Science
 permalink: /
-description: I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton studying how AI agents learn behavior during training, with a focus on reliability, interpretability, and empirical evaluation.
+description: I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton. I study how training changes the behavior of AI agents, especially in reinforcement learning.
 keywords: Liv d'Aliberti, Liv G. d'Aliberti, Liv Galliker d'Aliberti, Liv Daliberti, Liv G Daliberti, Princeton Computer Science, RLVR, solution mode collapse, ModeBench, Re:Max, reinforcement learning, machine behavior, reliable AI, interpretable AI
 subtitle: <a href='https://www.cs.princeton.edu/'>Computer Science</a> Ph.D. Student at <a href='https://www.princeton.edu/'>Princeton University</a>.
 
@@ -22,7 +22,9 @@ social: true # includes social icons at the bottom of the page
 last_modified_at: "2026-12-25"
 ---
 
-I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton University. I am advised by [Manoel Horta Ribeiro](https://manoelhortaribeiro.github.io/) and affiliated with the [Humans and Machines (HAM) Lab](https://humans.cs.princeton.edu/) and [Center for Information Technology Policy](https://citp.princeton.edu/people/liv-daliberti). I study how AI agents learn behavior during training. My research focuses on reliability, interpretability, and empirically grounded evaluation.
+I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton University, advised by [Manoel Horta Ribeiro](https://manoelhortaribeiro.github.io/). I'm part of the [Humans and Machines (HAM) Lab](https://humans.cs.princeton.edu/) and affiliated with the [Center for Information Technology Policy](https://citp.princeton.edu/people/liv-daliberti).
+
+I study how training changes an agent's behavior, mostly through reinforcement learning. A model can get more answers right while producing fewer different correct solutions. Two agents trained the same way can earn similar rewards and behave very differently. I work on measuring these changes and developing training methods that give us more control over them.
 
 <ul class="research-snapshot" aria-label="Research focus">
   <li>
@@ -51,6 +53,8 @@ I'm Liv d'Aliberti, a Computer Science Ph.D. student at Princeton University. I 
   </li>
 </ul>
 
-Before my Ph.D., I worked as a research scientist in the CTO Office Artificial Intelligence & Machine Learning Accelerator at [Leidos](https://www.leidos.com/). I also teach [modern Python software development](https://ep.jhu.edu/courses/605256-modern-software-concepts-in-python/) and [deep learning with PyTorch](https://ep.jhu.edu/courses/705643-deep-learning-developments-with-pytorch/) as a Lecturer in Computer Science at [Johns Hopkins Engineering for Professionals](https://ep.jhu.edu/faculty/liv-daliberti/). I earned my M.S. in [Applied Mathematics and Statistics at Georgetown University](https://mathstat.georgetown.edu/profiles/liv-daliberti-ms-2020/) in 2019.
+Before my Ph.D., I was a research scientist in the CTO Office AI/ML Accelerator at [Leidos](https://www.leidos.com/). Building RL systems there was part of what made me want to come back to school: the agents were finicky, and I wanted to understand how to make the algorithms better. I earned my M.S. in [Applied Mathematics and Statistics at Georgetown University](https://mathstat.georgetown.edu/profiles/liv-daliberti-ms-2020/) in 2019.
+
+I also teach [modern Python software development](https://ep.jhu.edu/courses/605256-modern-software-concepts-in-python/) and [deep learning with PyTorch](https://ep.jhu.edu/courses/705643-deep-learning-developments-with-pytorch/) as a Lecturer in Computer Science at [Johns Hopkins Engineering for Professionals](https://ep.jhu.edu/faculty/liv-daliberti/).
 
 I really like all cats and one dog, my wife's cavapoo. When I'm offline, I'm usually hiking, backpacking, skiing, or exploring new places.

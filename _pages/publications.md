@@ -10,7 +10,7 @@ last_modified_at: "2026-12-25T00:00:00-05:00"
 
 <!-- _pages/publications.md -->
 
-I explain the questions, methods, and findings of selected papers in [research explained]({{ '/research/' | relative_url }}).
+I've written more about some of these papers in [research explained]({{ '/research/' | relative_url }}).
 
 <!-- Bibsearch Feature -->
 

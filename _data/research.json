@@ -1,7 +1,7 @@
 {
   "inductive-forecasting": {
     "title": "Can Language Models Forecast Inductively?",
-    "question": "When new evidence arrives, can a language model work out whether—and how much—its forecast should change?",
+    "question": "Can a model work out how new evidence should change its forecast?",
     "authors": ["Liv G. d’Aliberti", "Lillio Mok", "Kate Sieck", "Manoel Horta Ribeiro"],
     "venue": "International Conference on Learning Representations (ICLR 2027)",
     "status": "Accepted at ICLR 2027",
@@ -11,7 +11,7 @@
     "version": "2612.33534v1",
     "paper_url": "https://arxiv.org/abs/2612.33534",
     "paper_versions": ["https://arxiv.org/abs/2612.33534", "https://doi.org/10.48550/arXiv.2612.33534"],
-    "takeaway": "Models distinguish relevant evidence from topical chatter and use context to infer predictive relationships. Post-training improves forecasting across new domains, but transfer to new predictive structures is less consistent.",
+    "takeaway": "We tested whether models could work out which evidence mattered, how much it mattered, and whether those relationships carried over to new settings. They could use context to make forecasts from sparse observations and revise them as evidence accumulated. Training transferred more reliably to new topics than to new kinds of predictive relationships.",
     "resources": [
       {
         "label": "Read the paper",
@@ -51,7 +51,7 @@
   },
   "rlvr-mode-collapse": {
     "title": "Measuring and Mitigating Solution Mode Collapse in RLVR",
-    "question": "Do reasoning models get more answers right while finding fewer ways to solve a problem?",
+    "question": "What happens to the other right answers during RL training?",
     "authors": ["Liv G. d’Aliberti", "Marwa Abdulhai", "Sofiia Druchyna", "Peter Henderson", "Manoel Horta Ribeiro"],
     "venue": "The 6th Workshop on Mathematical Reasoning and AI at NeurIPS 2026",
     "status": "Accepted to MATH-AI 2026",
@@ -61,7 +61,7 @@
     "version": "2610.11064v2",
     "paper_url": "https://arxiv.org/abs/2610.11064",
     "paper_versions": ["https://arxiv.org/abs/2610.11064", "https://doi.org/10.48550/arXiv.2610.11064"],
-    "takeaway": "On ModeBench, RLVR can make a model more accurate while reducing the diversity of its correct solutions. Re:Max stores one verified example of each discovered solution mode and replays those modes uniformly. In our experiments, this improved both success and solution diversity.",
+    "takeaway": "A model can get better at answering correctly while repeating fewer and fewer solutions. We built ModeBench to measure this, then Re:Max to keep practicing the alternatives a model had already found. Across our experiments, replay improved accuracy and solution diversity on average.",
     "resources": [
       {
         "label": "Read the paper",
@@ -105,7 +105,7 @@
   },
   "illusion-of-insight": {
     "title": "The Illusion of Insight in Reasoning Models",
-    "question": "Do reasoning models have “aha” moments, and do those moments help?",
+    "question": "Does reconsidering actually help a reasoning model?",
     "authors": ["Liv G. d’Aliberti", "Manoel Horta Ribeiro"],
     "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
     "status": "Published in ACL Findings 2026",
@@ -120,7 +120,7 @@
       "https://aclanthology.org/2026.findings-acl.47/",
       "https://doi.org/10.18653/v1/2026.findings-acl.47"
     ],
-    "takeaway": "Across more than a million reasoning traces, spontaneous changes of approach were rare and seldom improved accuracy. In separate experiments, prompting reconsideration when token entropy was high improved accuracy. These results distinguish what models do on their own from what a well-timed intervention can help them do.",
+    "takeaway": "A model saying “wait” can look convincing. Across more than a million reasoning traces, spontaneous changes of approach were rare and seldom helped. Prompting a second attempt did help, especially when the model was uncertain. We wanted to understand the difference.",
     "resources": [
       {
         "label": "Read the paper",
@@ -159,7 +159,7 @@
   },
   "behavior-consistent-rl": {
     "title": "Behavior-Consistent Deep Reinforcement Learning",
-    "question": "Can independently trained reinforcement learning agents behave similarly?",
+    "question": "Why does changing a random seed give us a different agent?",
     "authors": ["Marcel Hussing", "Liv G. d’Aliberti", "Claas Voelcker", "Benjamin Eysenbach", "Eric Eaton"],
     "venue": "Workshop on Automated Reinforcement Learning at RLC 2026",
     "status": "Accepted to AutoRL 2026",
@@ -169,7 +169,7 @@
     "version": "2605.21214v3",
     "paper_url": "https://arxiv.org/abs/2605.21214",
     "paper_versions": ["https://arxiv.org/abs/2605.21214", "https://doi.org/10.48550/arXiv.2605.21214"],
-    "takeaway": "Agents can earn similar rewards while behaving differently. Q-value Expectile Disagreement (QED) uses disagreement between two critics to adjust the entropy temperature. Across 18 continuous-control tasks, suitable settings reduced divergence between independently trained policies by about 100× with comparable returns. Stronger constraints can cost performance and slow learning.",
+    "takeaway": "Two agents can get similar rewards and still behave very differently. We developed QED to make behavior more consistent across training runs. On 18 control tasks, suitable settings reduced policy divergence by about 100× with comparable returns. Pushing for still more consistency can cost performance and take longer to learn.",
     "resources": [
       {
         "label": "Read the paper",
