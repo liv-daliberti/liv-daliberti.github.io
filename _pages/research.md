@@ -7,7 +7,7 @@ nav: true
 nav_order: 1.5
 research_hub: true
 hide_description: true
-last_modified_at: "2026-12-24T00:00:00-05:00"
+last_modified_at: "2026-12-25T00:00:00-05:00"
 ---
 
 {% include research_guides.liquid %}

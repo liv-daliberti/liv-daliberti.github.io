@@ -38,15 +38,16 @@
     "abstract_label": "Paper summary",
     "abstract": "We test how language models revise forecasts, infer relationships from context and sparse observations, and transfer forecasting skills. The experiments span prediction markets and synthetic environments, separating forecast accuracy from evidence updating.",
     "bibtex": "@inproceedings{daliberti2027forecastinductively,\n  title = {Can Language Models Forecast Inductively?},\n  author = {Liv G. d'Aliberti and Lillio Mok and Kate Sieck and Manoel Horta Ribeiro},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year = {2027},\n  note = {Accepted},\n  url = {https://arxiv.org/abs/2612.33534}\n}",
-    "image": "/assets/research/forecasting/paper-02-updating.png",
-    "image_alt": "Forecasting experiment: obtain an initial prediction, introduce supporting, opposing, or topical news, and ask for a revised probability.",
+    "image": "/assets/research/forecasting/paper-01-coin-flip.png",
+    "image_alt": "A carnival coin-flip game: after two heads, compare a fair-coin forecast, a frequency-only forecast, and the models’ context-informed forecast.",
     "images": [
+      "/assets/research/forecasting/paper-01-coin-flip.png",
       "/assets/research/forecasting/paper-02-updating.png",
       "/assets/research/forecasting/paper-03-selectivity.png",
       "/assets/research/forecasting/paper-08-transfer.png"
     ],
-    "image_width": 1125,
-    "image_height": 315
+    "image_width": 530,
+    "image_height": 574
   },
   "rlvr-mode-collapse": {
     "title": "Measuring and Mitigating Solution Mode Collapse in RLVR",

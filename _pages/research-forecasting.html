@@ -4,7 +4,7 @@ research_id: inductive-forecasting
 permalink: /research/inductive-forecasting/
 title: Can Language Models Forecast Inductively?
 description: When should new evidence change a forecast? An illustrated guide to how language models use evidence, infer predictive relationships, and transfer forecasting skills.
-og_image: /assets/research/forecasting/paper-02-updating.png
+og_image: /assets/research/forecasting/paper-01-coin-flip.png
 sections:
   - id: puzzle
     label: A forecast changes
@@ -18,7 +18,7 @@ sections:
     label: What transfers?
   - id: limitations
     label: What remains open?
-last_modified_at: "2026-12-24T00:00:00-05:00"
+last_modified_at: "2026-12-25T00:00:00-05:00"
 explanation_published_at: "2026-12-24T00:00:00-05:00"
 ---
 
@@ -30,6 +30,11 @@ explanation_published_at: "2026-12-24T00:00:00-05:00"
   A useful forecast connects evidence to an outcome. The challenge is to work out that connection when observations are scarce, then revise it as more
   evidence arrives. That is the kind of <strong>induction</strong> we study in this paper.
 </p>
+{% include research_figure.liquid image="/assets/research/forecasting/paper-01-coin-flip.png" width="530" height="574" title="Two observations,
+several possible forecasts" alt="The paper’s carnival coin-flip example: after two heads, assuming a fair coin gives a 0.5 forecast for heads, using
+observed frequency alone gives 1.0, and the tested frontier models average about 0.68 with context." caption="The paper opens with a carnival game.
+Sparse observations leave room for contextual knowledge about how the game might work." source="https://arxiv.org/html/2612.33534v1#S1.F1" number="1"
+compact=true %}
 
 <h2 id="puzzle">The same topic can carry very different evidence</h2>
 <p>
